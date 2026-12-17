@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "agentflow-demo": {
+      "transport": "stdio",
+      "command": "python",
+      "args": ["-m", "agentflow.mcp.servers.demo_server"],
+      "enabled": true,
+      "description": "Built-in local demo MCP server providing statistics, workspace knowledge lookup, and UTC time tools."
+    }
+  }
+}

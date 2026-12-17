@@ -1,0 +1,29 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libpq5 \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd -m -u 1000 -s /bin/bash agentflow
+
+WORKDIR /app
+
+COPY README* /app/
+COPY backend /app/backend
+
+RUN test -f /app/README.md || printf "# AgentFlow\n" > /app/README.md \
+    && pip install --upgrade pip \
+    && pip install --no-cache-dir -e "/app/backend[postgres,docker]" \
+    && mkdir -p /app/backend/.agentflow/threads \
+    && chown -R 1000:1000 /app/backend
+
+WORKDIR /app/backend
+USER 1000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD python -c "import os, pathlib; cmd = pathlib.Path('/proc/1/cmdline').read_text(errors='ignore'); assert 'agentflow' in cmd or 'python' in cmd; import redis; r = redis.from_url(os.getenv('AGENTFLOW_REDIS_URL', 'redis://redis:6379/0')); assert r.ping() if os.getenv('AGENTFLOW_REDIS_ENABLED', 'false').lower() in {'1','true','yes'} else True" || exit 1
+
+CMD ["agentflow-engine"]

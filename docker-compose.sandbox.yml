@@ -1,0 +1,33 @@
+# Optional Docker-in-Docker sandbox override for AgentFlow.
+# Usage:
+#   1. Build sandbox image:
+#        docker compose --profile sandbox build sandbox-builder
+#   2. Export your Docker socket GID (Linux) and ensure the shared workspace directory
+#      is writable by UID 1000 (shared across gateway, engine, and sandbox containers):
+#        export DOCKER_GID=$(stat -c '%g' /var/run/docker.sock)
+#        mkdir -p /tmp/agentflow-workspace && chown 1000:1000 /tmp/agentflow-workspace
+#   3. Launch stack with isolated per-thread Docker sandboxes:
+#        docker compose -f docker-compose.yml -f docker-compose.sandbox.yml up --build
+#
+# Note: Both gateway/engine and sibling sandbox containers must see the same host path
+# for thread workspaces. Set AGENTFLOW_HOST_WORKSPACE_DIR to an absolute host directory
+# writable by UID 1000 when running on remote/Docker-Desktop daemons.
+
+services:
+  gateway:
+    environment:
+      AGENTFLOW_SANDBOX_MODE: docker
+      AGENTFLOW_WORKSPACE_ROOT: ${AGENTFLOW_HOST_WORKSPACE_DIR:-/tmp/agentflow-workspace}/threads
+    volumes:
+      - ${AGENTFLOW_HOST_WORKSPACE_DIR:-/tmp/agentflow-workspace}:${AGENTFLOW_HOST_WORKSPACE_DIR:-/tmp/agentflow-workspace}
+
+  engine:
+    user: "1000:${DOCKER_GID:-0}"
+    group_add:
+      - "${DOCKER_GID:-0}"
+    environment:
+      AGENTFLOW_SANDBOX_MODE: docker
+      AGENTFLOW_WORKSPACE_ROOT: ${AGENTFLOW_HOST_WORKSPACE_DIR:-/tmp/agentflow-workspace}/threads
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${AGENTFLOW_HOST_WORKSPACE_DIR:-/tmp/agentflow-workspace}:${AGENTFLOW_HOST_WORKSPACE_DIR:-/tmp/agentflow-workspace}

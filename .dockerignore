@@ -1,0 +1,12 @@
+.git
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.pytest_tmp
+backend/.agentflow
+backend/config.yaml
+**/.env
+**/.env.local
+frontend/node_modules
+frontend/dist

@@ -1,0 +1,106 @@
+# AgentFlow Configuration Example
+# Copy to config.yaml and customize, or override via environment variables (AGENTFLOW_*)
+
+mode: embedded # embedded (zero-dependency local) | distributed (Gateway + Engine via Redis)
+
+models:
+  default_profile: mock # mock | deepseek | qwen | openai | ollama
+  profiles:
+    mock:
+      provider: mock
+      model: agentflow-demo-v1
+      temperature: 0.0
+      max_tokens: 4096
+    deepseek:
+      provider: openai_compatible
+      model: deepseek-chat
+      base_url: https://api.deepseek.com/v1
+      api_key_env: DEEPSEEK_API_KEY
+      temperature: 0.2
+      max_tokens: 4096
+    qwen:
+      provider: openai_compatible
+      model: qwen-plus
+      base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      api_key_env: DASHSCOPE_API_KEY
+      temperature: 0.2
+      max_tokens: 4096
+    openai:
+      provider: openai_compatible
+      model: gpt-4o-mini
+      base_url: https://api.openai.com/v1
+      api_key_env: OPENAI_API_KEY
+      temperature: 0.2
+      max_tokens: 4096
+    ollama:
+      provider: openai_compatible
+      model: qwen2.5:14b
+      base_url: http://localhost:11434/v1
+      api_key_env: OLLAMA_API_KEY
+      temperature: 0.2
+      max_tokens: 4096
+  role_routing:
+    lead: null       # null inherits default_profile
+    subagent: null
+    summarizer: null
+    memory: null
+
+search:
+  provider: duckduckgo # duckduckgo | tavily | brave
+  max_results: 5
+  tavily_api_key_env: TAVILY_API_KEY
+  brave_api_key_env: BRAVE_API_KEY
+
+middleware:
+  compression:
+    enabled: true
+    max_context_tokens: 16000
+    trigger_ratio: 0.75
+    keep_recent_messages: 6
+  loop_detection:
+    enabled: true
+    window_size: 10
+    warn_threshold: 2
+    hard_limit: 3
+  planning:
+    enabled: true
+  clarification:
+    enabled: true
+  memory_injection:
+    enabled: true
+    max_injected_items: 12
+
+subagents:
+  max_concurrency: 3
+  default_timeout_seconds: 120
+  max_steps_per_subagent: 12
+
+sandbox:
+  mode: local # local | docker
+  workspace_root: .agentflow/threads
+  command_timeout_seconds: 60
+  max_output_chars: 16000
+  docker:
+    image: agentflow-sandbox:latest
+    memory_limit: 512m
+    cpu_quota: 100000
+    network_disabled: true
+    idle_ttl_seconds: 600
+
+persistence:
+  checkpointer_backend: sqlite # sqlite | postgres
+  sqlite_path: .agentflow/agentflow.db
+  postgres_dsn: postgresql://agentflow:agentflow@postgres:5432/agentflow
+  memory_debounce_seconds: 2.0
+
+redis:
+  enabled: false
+  url: redis://redis:6379/0
+  stream_prefix: agentflow
+
+mcp:
+  config_path: mcp_config.example.json
+
+skills:
+  directories:
+    - skills
