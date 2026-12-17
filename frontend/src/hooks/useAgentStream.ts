@@ -804,7 +804,16 @@ export function useAgentStream(
           );
           setIsRunning(false);
           setActiveRunId(null);
-          if (doneStatus === "failed" || doneStatus === "error") {
+          if (doneStatus === "completed") {
+            // If an LLM forgot a final update_plan call, settle any leftover in_progress steps cleanly.
+            setPlan((prev) =>
+              prev.some((step) => step.status === "in_progress")
+                ? prev.map((step) =>
+                    step.status === "in_progress" ? { ...step, status: "done" } : step,
+                  )
+                : prev,
+            );
+          } else if (doneStatus === "failed" || doneStatus === "error") {
             const errMsg = asString(data.error ?? data.message);
             if (errMsg) setErrorMessage(errMsg);
           }

@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 import yaml
+from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
@@ -235,7 +236,12 @@ def _apply_env_overrides(data: dict[str, Any]) -> dict[str, Any]:
 
 
 def load_settings(config_path: str | Path | None = None) -> AgentFlowSettings:
-    """Load AgentFlowSettings from YAML (if present) + environment overrides."""
+    """Load AgentFlowSettings from .env + YAML (if present) + environment overrides."""
+    # Automatically load backend/.env (and repo root .env) without overriding explicit shell env vars
+    for env_file in (BACKEND_ROOT / ".env", BACKEND_ROOT.parent / ".env"):
+        if env_file.exists():
+            load_dotenv(env_file, override=False)
+
     raw: dict[str, Any] = {}
     env_path = os.getenv("AGENTFLOW_CONFIG_PATH")
     candidates: list[Path] = []

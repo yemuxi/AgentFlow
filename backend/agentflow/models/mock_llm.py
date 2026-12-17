@@ -61,8 +61,13 @@ class MockDemoChatModel(BaseChatModel):
         system_text = "\n".join(
             str(m.content) for m in messages if isinstance(m, SystemMessage)
         ).lower()
-        human_messages = [str(m.content) for m in messages if isinstance(m, HumanMessage)]
-        tool_messages = [m for m in messages if isinstance(m, ToolMessage)]
+        human_indices = [idx for idx, m in enumerate(messages) if isinstance(m, HumanMessage)]
+        human_messages = [str(messages[idx].content) for idx in human_indices]
+        last_human_idx = human_indices[-1] if human_indices else -1
+        # Only inspect tool calls from the CURRENT user turn so multi-turn chats execute fresh steps.
+        tool_messages = [
+            m for m in messages[last_human_idx + 1 :] if isinstance(m, ToolMessage)
+        ]
         latest_human = human_messages[-1] if human_messages else ""
         latest_lower = latest_human.lower()
 
@@ -260,6 +265,24 @@ class MockDemoChatModel(BaseChatModel):
                             "args": {
                                 "path": "/mnt/outputs/research_report.md",
                                 "content": report_md,
+                            },
+                            "id": f"call_{uuid4().hex[:8]}",
+                        }
+                    ],
+                )
+            plan_updates = [m for m in tool_messages if getattr(m, "name", "") == "update_plan"]
+            if len(plan_updates) < 2 and self._has_tool("update_plan"):
+                return AIMessage(
+                    content="",
+                    tool_calls=[
+                        {
+                            "name": "update_plan",
+                            "args": {
+                                "steps": [
+                                    {"id": "1", "title": "加载深度研究技能并拆解子任务", "status": "done"},
+                                    {"id": "2", "title": "并行调度 Researcher 与 Analyst 子智能体", "status": "done"},
+                                    {"id": "3", "title": "在隔离沙箱生成结构化报告产物", "status": "done"},
+                                ]
                             },
                             "id": f"call_{uuid4().hex[:8]}",
                         }
