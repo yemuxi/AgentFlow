@@ -25,54 +25,11 @@
 
 ## Architecture Overview
 
-```mermaid
-flowchart TB
-    subgraph Client["Frontend Workspace (React 18 + TypeScript + Tailwind)"]
-        UI["Chat & Execution Inspector / Artifact Preview / Platform Drawer"]
-    end
+<p align="center">
+  <img src="docs/architecture.png" alt="AgentFlow System Architecture" width="100%" />
+</p>
 
-    subgraph Edge["Reverse Proxy"]
-        Nginx["Nginx (Static Assets + Unbuffered SSE Proxy)"]
-    end
-
-    subgraph GatewayLayer["FastAPI Gateway Plane"]
-        REST["REST API (/api/threads, /api/threads/{id}/artifacts, /api/memories, /api/skills, /api/mcp)"]
-        SSE["SSE Streaming (/api/threads/{id}/stream)"]
-    end
-
-    subgraph BusLayer["Decoupled EventBus"]
-        Bus["InMemoryEventBus (Embedded) / RedisEventBus (Distributed Streams + Pub/Sub)"]
-    end
-
-    subgraph EngineLayer["LangGraph Execution Engine"]
-        Lead["Lead Agent (StateGraph + Role-Routed LLM)"]
-        MW["7-Stage Pluggable Middleware Pipeline\n(DanglingToolCallFix · MemoryInjection · SkillInjection · TaskPlanning · ContextCompression · LoopDetection · Clarification)"]
-        Pool["Parallel Subagent Pool (ThreadPoolExecutor)\nResearcher · Analyst · General"]
-        Tools["Unified Tool Layer\n(Sandbox · Web Search · MCP Bridge · Progressive Skills)"]
-    end
-
-    subgraph Storage["Persistence & Isolated Sandbox"]
-        CP["LangGraph Checkpointer\n(SQLite WAL / PostgreSQL)"]
-        Stores["ThreadStore & MemoryStore\n(+ Optional Redis Cache)"]
-        SB["SandboxProvider (Local / Docker)\n/mnt/uploads · /mnt/workspace · /mnt/outputs"]
-    end
-
-    UI <-->|HTTP / SSE| Nginx
-    Nginx <--> REST
-    Nginx <--> SSE
-    REST -->|EngineCommand| Bus
-    SSE <---|AgentEvent| Bus
-    Bus <--> Lead
-    Lead <--> MW
-    Lead <--> Pool
-    Lead --> Tools
-    Pool --> Tools
-    Lead <--> CP
-    REST <--> Stores
-    Lead <--> Stores
-    Tools <--> SB
-    REST <--> SB
-```
+> Architecture diagram source: [`docs/generate_architecture.py`](docs/generate_architecture.py) (reproducible via Python + Matplotlib).
 
 ---
 

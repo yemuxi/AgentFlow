@@ -28,54 +28,11 @@
 
 ## 系统架构
 
-```mermaid
-flowchart TB
-    subgraph Client["前端工作台 (React 18 + TypeScript + Tailwind CSS)"]
-        UI["对话工作区 · 实时执行轨迹面板 · 产物预览 · 平台管理抽屉"]
-    end
+<p align="center">
+  <img src="docs/architecture_zh.png" alt="AgentFlow 系统架构图" width="100%" />
+</p>
 
-    subgraph Edge["反向代理层"]
-        Nginx["Nginx（静态资源托管 + 无缓冲 SSE 长连接代理）"]
-    end
-
-    subgraph GatewayLayer["FastAPI 网关层（控制面）"]
-        REST["REST API（/api/threads · /api/threads/{id}/artifacts · /api/memories · /api/skills · /api/mcp）"]
-        SSE["SSE 实时事件流（/api/threads/{id}/stream）"]
-    end
-
-    subgraph BusLayer["解耦事件总线（EventBus）"]
-        Bus["InMemoryEventBus（本地嵌入）/ RedisEventBus（分布式 Streams）"]
-    end
-
-    subgraph EngineLayer["LangGraph 执行引擎（计算面）"]
-        Lead["Lead Agent 主控图（角色化模型路由）"]
-        MW["七阶段可插拔中间件管线\nDanglingToolCallFix · MemoryInjection · SkillInjection · TaskPlanning · ContextCompression · LoopDetection · Clarification"]
-        Pool["并行子智能体池（ThreadPoolExecutor）\nResearcher · Analyst · General"]
-        Tools["统一工具生态\n沙箱文件/命令 · 网络搜索 · MCP 桥接 · Skills 按需加载"]
-    end
-
-    subgraph Storage["持久化与安全隔离沙箱"]
-        CP["LangGraph Checkpointer\n（SQLite WAL / PostgreSQL）"]
-        Stores["ThreadStore & MemoryStore\n（可选 Redis 读穿缓存）"]
-        SB["SandboxProvider（Local / Docker）\n/mnt/uploads · /mnt/workspace · /mnt/outputs"]
-    end
-
-    UI <-->|HTTP / SSE| Nginx
-    Nginx <--> REST
-    Nginx <--> SSE
-    REST -->|EngineCommand| Bus
-    SSE <---|AgentEvent| Bus
-    Bus <--> Lead
-    Lead <--> MW
-    Lead <--> Pool
-    Lead --> Tools
-    Pool --> Tools
-    Lead <--> CP
-    REST <--> Stores
-    Lead <--> Stores
-    Tools <--> SB
-    REST <--> SB
-```
+> 系统架构图由 Python + Matplotlib 生成，源码见 [`docs/generate_architecture.py`](docs/generate_architecture.py)。
 
 ---
 

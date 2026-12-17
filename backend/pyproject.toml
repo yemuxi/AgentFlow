@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "agentflow"
 version = "0.1.0"
 description = "AgentFlow - Multi-Agent Collaborative Task Execution Platform built on LangGraph"
-readme = "../README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Luyi", email = "yemuxi132@gmail.com" }]
