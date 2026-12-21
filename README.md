@@ -5,6 +5,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/yemuxi/AgentFlow/actions/workflows/ci.yml"><img src="https://github.com/yemuxi/AgentFlow/actions/workflows/ci.yml/badge.svg?branch=main" alt="AgentFlow CI"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+"></a>
   <a href="https://github.com/langchain-ai/langgraph"><img src="https://img.shields.io/badge/LangGraph-Multi--Agent-1C3C3C?logo=langchain&logoColor=white" alt="LangGraph"></a>
   <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-SSE%20Gateway-009688?logo=fastapi&logoColor=white" alt="FastAPI"></a>
