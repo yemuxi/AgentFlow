@@ -58,3 +58,42 @@ jobs:
 
       - name: Typecheck and build production bundle
         run: npm run build
+
+  integration:
+    name: Benchmark, documentation and browser checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          python -m pip install -e "./backend[dev]"
+          npm ci --prefix frontend
+          cd frontend
+          npx playwright install --with-deps chromium --only-shell
+      - name: Validate reports and documentation
+        run: |
+          ruff check demo.py evals scripts
+          python -m pytest evals -q
+          python -m evals --smoke
+          python scripts/showcase.py
+          python scripts/validate.py
+          git diff --exit-code -- docs/showcase/data.js
+          docker compose config -q
+      - name: Test offline workspace and Pages
+        run: |
+          python demo.py --offline --port 8014 --ui 5184 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          curl --retry 30 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8014/api/traces
+          cd frontend
+          node smoke.mjs
+          node showcase.mjs
