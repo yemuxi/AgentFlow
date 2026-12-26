@@ -1,0 +1,4 @@
+Gateway -> Engine: EngineCommand
+Engine -> Gateway: AgentEvent
+Gateway -> UI: SSE
+UI -> Gateway: REST

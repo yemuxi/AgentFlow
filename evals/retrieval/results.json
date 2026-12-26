@@ -1,0 +1,1336 @@
+{
+  "fingerprint": "4f6ff7f69d8d218f45ebd0f6113e06f425c5a4b5c48b15b449199e3f0d0da9c7",
+  "type": "OFFLINE",
+  "sha": "3bb413eca7acf971216fdf82bea9044321f0f9fd",
+  "date": "2026-12-26T15:44:43+00:00",
+  "k": 5,
+  "numpy": "2.4.6",
+  "python": "3.11.5",
+  "os": "Windows",
+  "machine": "AMD64",
+  "rows": [
+    {
+      "method": "BM25",
+      "query": "route explicit github repository command",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 117,
+      "rank": 1,
+      "latency_ms": 25.76,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L117-L135",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L27-L34",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L170-L195",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L621-L644",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L49-L69"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "prepare middleware before agent node",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 158,
+      "rank": 1,
+      "latency_ms": 22.6227,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L158-L169",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L385-L410",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L170-L195",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L583-L592",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L380-L384"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "wrap individual tool execution errors",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 278,
+      "rank": null,
+      "latency_ms": 22.9853,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L341-L359",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L62-L82",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L1-L42",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L306-L336",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L419-L450"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "condition for tool calls versus finalize node",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 385,
+      "rank": 1,
+      "latency_ms": 26.8679,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L385-L410",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L245-L277",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L380-L384",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L195-L226",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L420-L456"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "thread lock for serialized requests",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 234,
+      "rank": 3,
+      "latency_ms": 35.8569,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L540-L569",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L431-L462",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L234-L240",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L673-L677",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L665-L672"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "publish resume command with payload",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 374,
+      "rank": 1,
+      "latency_ms": 23.7735,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L374-L400",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L709-L745",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L671-L709",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L94-L137",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L524-L539"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "cancel local run",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 401,
+      "rank": 2,
+      "latency_ms": 23.0734,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L412-L430",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L401-L411",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L504-L514",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L497-L523",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L540-L569"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "inspect thread snapshot history",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 431,
+      "rank": 5,
+      "latency_ms": 22.678,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L745-L774",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L645-L663",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L183-L199",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L76-L108",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L431-L462"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "build middleware chain order",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 570,
+      "rank": 1,
+      "latency_ms": 20.9157,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L570-L582",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L136-L157",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L709-L745",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L1-L49",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L583-L592"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "subagent task timeout specification",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 83,
+      "rank": 1,
+      "latency_ms": 20.4601,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L83-L98",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L509-L543",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L117-L129",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L543-L577",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L495-L534"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "permit release exactly once",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 233,
+      "rank": 1,
+      "latency_ms": 20.6584,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L233-L240",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L638-L664",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L352-L384",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L611-L638",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L420-L456"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "parallel dispatch batch",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 509,
+      "rank": 1,
+      "latency_ms": 25.7741,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L509-L543",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L577-L611",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L638-L664",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L543-L577",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L611-L638"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "stop executor and cancel pending workers",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 683,
+      "rank": 3,
+      "latency_ms": 25.6459,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L210-L219",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L272-L303",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L683-L690",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L468-L496",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L205-L216"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "convert json schema to python types",
+      "target": "backend/agentflow/mcp/manager.py",
+      "line": 97,
+      "rank": 1,
+      "latency_ms": 22.7996,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L97-L133",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L133-L142",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L143-L175",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L242-L272",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/package.json#L1-L30"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "stdio server environment variables",
+      "target": "backend/agentflow/mcp/manager.py",
+      "line": 267,
+      "rank": null,
+      "latency_ms": 25.8584,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L149-L172",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L281-L313",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L37-L50",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L1-L36",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L74-L78"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "reload MCP connections",
+      "target": "backend/agentflow/mcp/manager.py",
+      "line": 615,
+      "rank": null,
+      "latency_ms": 23.9452,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L558-L558",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L199-L204",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L702-L721",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L559-L562",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L175-L224"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "allowed CORS origins",
+      "target": "backend/agentflow/gateway/app.py",
+      "line": 27,
+      "rank": 1,
+      "latency_ms": 23.0278,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/app.py#L27-L35",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/app.py#L91-L115",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/app.py#L1-L26",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L149-L172",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L385-L420"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "handle reconnect to event stream",
+      "target": "frontend/src/App.tsx",
+      "line": 82,
+      "rank": 1,
+      "latency_ms": 22.8054,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L82-L85",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L86-L104",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L598-L632",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L242-L272",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L632-L667"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "submit answer to pending clarification",
+      "target": "frontend/src/App.tsx",
+      "line": 479,
+      "rank": 4,
+      "latency_ms": 21.0855,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L486-L502",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L374-L400",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L598-L632",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L479-L479",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L431-L462"
+      ]
+    },
+    {
+      "method": "BM25",
+      "query": "upload file handler",
+      "target": "frontend/src/App.tsx",
+      "line": 515,
+      "rank": 1,
+      "latency_ms": 23.0951,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L515-L517",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L518-L528",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L632-L667",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L137-L155",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L667-L702"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "route explicit github repository command",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 117,
+      "rank": 1,
+      "latency_ms": 59.8773,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L117-L135",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L260-L266",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L27-L34",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L664-L670",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L172-L174"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "prepare middleware before agent node",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 158,
+      "rank": 4,
+      "latency_ms": 47.0443,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L385-L410",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L380-L384",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L170-L195",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L158-L169",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L136-L157"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "wrap individual tool execution errors",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 278,
+      "rank": 3,
+      "latency_ms": 54.3016,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L42-L55",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L489-L508",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L278-L306",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L456-L489",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L45-L56"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "condition for tool calls versus finalize node",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 385,
+      "rank": 1,
+      "latency_ms": 47.6915,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L385-L410",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L380-L384",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L226-L244",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L170-L195",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L245-L277"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "thread lock for serialized requests",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 234,
+      "rank": 1,
+      "latency_ms": 50.6801,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L234-L240",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L665-L672",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L673-L677",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L683-L690",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L678-L682"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "publish resume command with payload",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 374,
+      "rank": 1,
+      "latency_ms": 49.4079,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L374-L400",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L343-L373",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L671-L709",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L709-L745",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L664-L670"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "cancel local run",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 401,
+      "rank": 1,
+      "latency_ms": 55.55,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L401-L411",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L112-L116",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L70-L75",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L412-L430",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L540-L569"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "inspect thread snapshot history",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 431,
+      "rank": 1,
+      "latency_ms": 42.971,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L431-L462",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L745-L774",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L76-L108",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L183-L199",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L645-L663"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "build middleware chain order",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 570,
+      "rank": 1,
+      "latency_ms": 62.5699,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L570-L582",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L136-L157",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L596-L620",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L583-L592",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L49-L69"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "subagent task timeout specification",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 83,
+      "rank": 1,
+      "latency_ms": 42.873,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L83-L98",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L117-L129",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L509-L543",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L543-L577",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L175-L210"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "permit release exactly once",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 233,
+      "rank": 1,
+      "latency_ms": 37.9615,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L233-L240",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L611-L638",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L638-L664",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L285-L317",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L420-L456"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "parallel dispatch batch",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 509,
+      "rank": null,
+      "latency_ms": 41.9162,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L577-L611",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L285-L317",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L611-L638",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L317-L352",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L638-L664"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "stop executor and cancel pending workers",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 683,
+      "rank": 1,
+      "latency_ms": 43.731,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L683-L690",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L210-L219",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L167-L174",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L665-L672",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L112-L116"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "convert json schema to python types",
+      "target": "backend/agentflow/mcp/manager.py",
+      "line": 97,
+      "rank": 2,
+      "latency_ms": 41.6242,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L133-L142",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L97-L133",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L143-L175",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L175-L190",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L242-L272"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "stdio server environment variables",
+      "target": "backend/agentflow/mcp/manager.py",
+      "line": 267,
+      "rank": null,
+      "latency_ms": 43.9693,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L281-L313",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L313-L340",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L37-L50",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L220-L222",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L260-L266"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "reload MCP connections",
+      "target": "backend/agentflow/mcp/manager.py",
+      "line": 615,
+      "rank": null,
+      "latency_ms": 42.892,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L558-L558",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L199-L204",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L559-L562",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L552-L552",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/cli.py#L66-L71"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "allowed CORS origins",
+      "target": "backend/agentflow/gateway/app.py",
+      "line": 27,
+      "rank": 1,
+      "latency_ms": 41.4569,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/app.py#L27-L35",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/app.py#L91-L115",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/app.py#L1-L26",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/app.py#L36-L53",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/app.py#L54-L91"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "handle reconnect to event stream",
+      "target": "frontend/src/App.tsx",
+      "line": 82,
+      "rank": 2,
+      "latency_ms": 38.7501,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L225-L230",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L82-L85",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L242-L272",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L503-L503",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L86-L104"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "submit answer to pending clarification",
+      "target": "frontend/src/App.tsx",
+      "line": 479,
+      "rank": 1,
+      "latency_ms": 43.847,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L479-L479",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L486-L502",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L183-L199",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L745-L774",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L374-L400"
+      ]
+    },
+    {
+      "method": "LSA",
+      "query": "upload file handler",
+      "target": "frontend/src/App.tsx",
+      "line": 515,
+      "rank": 1,
+      "latency_ms": 53.3078,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L515-L517",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L632-L667",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L667-L702",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L518-L528",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L137-L155"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "route explicit github repository command",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 117,
+      "rank": 1,
+      "latency_ms": 40.2659,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L117-L135",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L27-L34",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L260-L266",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L664-L670",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L1-L42"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "prepare middleware before agent node",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 158,
+      "rank": 2,
+      "latency_ms": 55.6174,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L385-L410",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L158-L169",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L170-L195",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L380-L384",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L136-L157"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "wrap individual tool execution errors",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 278,
+      "rank": 4,
+      "latency_ms": 51.842,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L341-L359",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L1-L42",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L45-L56",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L278-L306",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L306-L336"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "condition for tool calls versus finalize node",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 385,
+      "rank": 1,
+      "latency_ms": 47.882,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L385-L410",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L380-L384",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L245-L277",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L226-L244",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L195-L226"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "thread lock for serialized requests",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 234,
+      "rank": 1,
+      "latency_ms": 64.4759,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L234-L240",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L665-L672",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L673-L677",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L540-L569",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L683-L690"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "publish resume command with payload",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 374,
+      "rank": 1,
+      "latency_ms": 51.9782,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L374-L400",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L709-L745",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L671-L709",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L343-L373",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L645-L663"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "cancel local run",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 401,
+      "rank": 1,
+      "latency_ms": 50.723,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L401-L411",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L412-L430",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L504-L514",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L540-L569",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L70-L75"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "inspect thread snapshot history",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 431,
+      "rank": 2,
+      "latency_ms": 35.98,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L745-L774",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L431-L462",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L645-L663",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L183-L199",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L76-L108"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "build middleware chain order",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 570,
+      "rank": 1,
+      "latency_ms": 48.6049,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L570-L582",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L136-L157",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L709-L745",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L583-L592",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L1-L49"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "subagent task timeout specification",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 83,
+      "rank": 1,
+      "latency_ms": 48.3097,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L83-L98",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L509-L543",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L117-L129",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L543-L577",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L175-L210"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "permit release exactly once",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 233,
+      "rank": 1,
+      "latency_ms": 67.3969,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L233-L240",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L638-L664",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L611-L638",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L285-L317",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L420-L456"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "parallel dispatch batch",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 509,
+      "rank": 4,
+      "latency_ms": 45.2627,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L577-L611",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L638-L664",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L611-L638",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L509-L543",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L285-L317"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "stop executor and cancel pending workers",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 683,
+      "rank": 2,
+      "latency_ms": 44.8905,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L210-L219",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L683-L690",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L272-L303",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L167-L174",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L468-L496"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "convert json schema to python types",
+      "target": "backend/agentflow/mcp/manager.py",
+      "line": 97,
+      "rank": 1,
+      "latency_ms": 44.6065,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L97-L133",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L133-L142",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L143-L175",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L242-L272",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/package.json#L1-L30"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "stdio server environment variables",
+      "target": "backend/agentflow/mcp/manager.py",
+      "line": 267,
+      "rank": null,
+      "latency_ms": 44.7147,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L281-L313",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L37-L50",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L1-L36",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L260-L266",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L220-L222"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "reload MCP connections",
+      "target": "backend/agentflow/mcp/manager.py",
+      "line": 615,
+      "rank": null,
+      "latency_ms": 43.0337,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L558-L558",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L199-L204",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L559-L562",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L702-L721",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L552-L552"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "allowed CORS origins",
+      "target": "backend/agentflow/gateway/app.py",
+      "line": 27,
+      "rank": 1,
+      "latency_ms": 50.2226,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/app.py#L27-L35",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/app.py#L91-L115",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/app.py#L1-L26",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L149-L172",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L385-L420"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "handle reconnect to event stream",
+      "target": "frontend/src/App.tsx",
+      "line": 82,
+      "rank": 1,
+      "latency_ms": 42.7675,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L82-L85",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L225-L230",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L86-L104",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L242-L272",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L598-L632"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "submit answer to pending clarification",
+      "target": "frontend/src/App.tsx",
+      "line": 479,
+      "rank": 2,
+      "latency_ms": 48.53,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L486-L502",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L479-L479",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L374-L400",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L183-L199",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L598-L632"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "query": "upload file handler",
+      "target": "frontend/src/App.tsx",
+      "line": 515,
+      "rank": 1,
+      "latency_ms": 45.3187,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L515-L517",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L632-L667",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L518-L528",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L667-L702",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L137-L155"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "route explicit github repository command",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 117,
+      "rank": 1,
+      "latency_ms": 43.3975,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L117-L135",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L27-L34",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L170-L195",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L1-L42",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L621-L644"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "prepare middleware before agent node",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 158,
+      "rank": 1,
+      "latency_ms": 47.0124,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L158-L169",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L170-L195",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L385-L410",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L583-L592",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L380-L384"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "wrap individual tool execution errors",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 278,
+      "rank": null,
+      "latency_ms": 43.3887,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L1-L42",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L341-L359",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L45-L56",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L306-L336",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L56-L65"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "condition for tool calls versus finalize node",
+      "target": "backend/agentflow/engine/graph.py",
+      "line": 385,
+      "rank": 1,
+      "latency_ms": 47.1937,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L385-L410",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L245-L277",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L195-L226",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L420-L456",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L226-L244"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "thread lock for serialized requests",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 234,
+      "rank": null,
+      "latency_ms": 59.9922,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L665-L672",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L673-L677",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L540-L569",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L683-L690",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L678-L682"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "publish resume command with payload",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 374,
+      "rank": 1,
+      "latency_ms": 54.2569,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L374-L400",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L709-L745",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L671-L709",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L343-L373",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L645-L663"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "cancel local run",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 401,
+      "rank": 1,
+      "latency_ms": 48.3649,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L401-L411",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L412-L430",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L504-L514",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L540-L569",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L497-L523"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "inspect thread snapshot history",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 431,
+      "rank": 3,
+      "latency_ms": 39.7951,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L183-L199",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L745-L774",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L431-L462",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L645-L663",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L76-L108"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "build middleware chain order",
+      "target": "backend/agentflow/engine/runner.py",
+      "line": 570,
+      "rank": 1,
+      "latency_ms": 46.6916,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L570-L582",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L136-L157",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L709-L745",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L1-L49",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L583-L592"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "subagent task timeout specification",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 83,
+      "rank": 1,
+      "latency_ms": 61.0971,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L83-L98",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L509-L543",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L117-L129",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L543-L577",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L285-L317"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "permit release exactly once",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 233,
+      "rank": 1,
+      "latency_ms": 61.9879,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L233-L240",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L638-L664",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L611-L638",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L420-L456",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L352-L384"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "parallel dispatch batch",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 509,
+      "rank": 4,
+      "latency_ms": 47.9405,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L577-L611",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L638-L664",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L611-L638",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L509-L543",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L543-L577"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "stop executor and cancel pending workers",
+      "target": "backend/agentflow/engine/subagents/manager.py",
+      "line": 683,
+      "rank": 3,
+      "latency_ms": 44.602,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L272-L303",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L210-L219",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L683-L690",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L468-L496",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L205-L216"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "convert json schema to python types",
+      "target": "backend/agentflow/mcp/manager.py",
+      "line": 97,
+      "rank": 1,
+      "latency_ms": 42.7882,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L97-L133",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L133-L142",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L143-L175",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L242-L272",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/package.json#L1-L30"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "stdio server environment variables",
+      "target": "backend/agentflow/mcp/manager.py",
+      "line": 267,
+      "rank": null,
+      "latency_ms": 45.9437,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L281-L313",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L37-L50",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L1-L36",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L74-L78",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L149-L172"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "reload MCP connections",
+      "target": "backend/agentflow/mcp/manager.py",
+      "line": 615,
+      "rank": 5,
+      "latency_ms": 39.1217,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L558-L558",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L199-L204",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L559-L562",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L702-L721",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L615-L619"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "allowed CORS origins",
+      "target": "backend/agentflow/gateway/app.py",
+      "line": 27,
+      "rank": 1,
+      "latency_ms": 45.106,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/app.py#L27-L35",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/app.py#L91-L115",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/app.py#L1-L26",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L149-L172",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L385-L420"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "handle reconnect to event stream",
+      "target": "frontend/src/App.tsx",
+      "line": 82,
+      "rank": 1,
+      "latency_ms": 47.4772,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L82-L85",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L86-L104",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L242-L272",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L225-L230",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L632-L667"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "submit answer to pending clarification",
+      "target": "frontend/src/App.tsx",
+      "line": 479,
+      "rank": 5,
+      "latency_ms": 42.8526,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L486-L502",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L374-L400",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L183-L199",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L598-L632",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L479-L479"
+      ]
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "query": "upload file handler",
+      "target": "frontend/src/App.tsx",
+      "line": 515,
+      "rank": 1,
+      "latency_ms": 44.8827,
+      "valid": 5,
+      "urls": [
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L515-L517",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L632-L667",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L518-L528",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L667-L702",
+        "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L137-L155"
+      ]
+    }
+  ],
+  "chunks": 269,
+  "summary": [
+    {
+      "method": "BM25",
+      "queries": 20,
+      "recall": 0.85,
+      "precision": 0.16999999999999998,
+      "mrr": 0.6808333333333334,
+      "ndcg": 0.7224229559439697,
+      "citation_accuracy": 1.0,
+      "latency_ms": 23.984445
+    },
+    {
+      "method": "LSA",
+      "queries": 20,
+      "recall": 0.85,
+      "precision": 0.16999999999999998,
+      "mrr": 0.7291666666666666,
+      "ndcg": 0.7596268032608154,
+      "citation_accuracy": 1.0,
+      "latency_ms": 47.12113
+    },
+    {
+      "method": "BM25 + LSA · RRF",
+      "queries": 20,
+      "recall": 0.9,
+      "precision": 0.18,
+      "mrr": 0.725,
+      "ndcg": 0.7692536065216309,
+      "citation_accuracy": 1.0,
+      "latency_ms": 48.62114
+    },
+    {
+      "method": "BM25 + LSA · RRF + coverage rerank",
+      "queries": 20,
+      "recall": 0.85,
+      "precision": 0.16999999999999998,
+      "mrr": 0.6658333333333333,
+      "ndcg": 0.7102191086271239,
+      "citation_accuracy": 1.0,
+      "latency_ms": 47.694630000000004
+    }
+  ]
+}
