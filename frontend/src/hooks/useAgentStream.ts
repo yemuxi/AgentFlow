@@ -164,6 +164,9 @@ function mapRawMessages(rawMessages: RawBackendMessage[]): ChatMessage[] {
 }
 
 function compactSummary(data: Record<string, unknown>): string {
+  if(data.action==="route")return [data.route_type,data.complexity_level,data.reason_summary].join(" · ");
+  if(data.action==="verification")return [data.passed?"Passed":"Incomplete",String(data.retry_count)+" retries",data.issues].join(" · ");
+  if(data.action==="usage")return [data.model,(data.input_tokens??"?")+" in",(data.output_tokens??"?")+" out"].join(" · ");
   const direct =
     data.detail ?? data.message ?? data.reason ?? data.summary ?? data.description;
   if (typeof direct === "string" && direct.trim()) return direct;
@@ -552,6 +555,12 @@ export function useAgentStream(
       const data = event.data ?? {};
       const ts = event.timestamp || new Date().toISOString();
 
+      if (event.type === "run_started") {
+        setSubagents([]);
+        setToolCalls([]);
+        setEventLogs([]);
+        if (data.command_type !== "resume_run") setPlan([]);
+      }
       applyInspectorEvent(event, {
         updatePlan: (steps) => setPlan(steps),
         upsertSubagent: (card) =>
@@ -813,6 +822,8 @@ export function useAgentStream(
                   )
                 : prev,
             );
+          } else if (doneStatus === "partial") {
+            setErrorMessage("Partial result · Review the verification details in Execution.");
           } else if (doneStatus === "failed" || doneStatus === "error") {
             const errMsg = asString(data.error ?? data.message);
             if (errMsg) setErrorMessage(errMsg);
@@ -932,6 +943,11 @@ export function useAgentStream(
       const recentEvents = Array.isArray(detail.recent_events) ? detail.recent_events : [];
       for (const ev of recentEvents) {
         if (ev.id) recordSeenEventId(seenEventIdsRef.current, ev.id);
+        if (ev.type === "run_started") {
+          subagentMap.clear();
+          nextToolCalls = [];
+          nextLogs.length = 0;
+        }
         applyInspectorEvent(ev, {
           updatePlan: (steps) => {
             nextPlan = steps;

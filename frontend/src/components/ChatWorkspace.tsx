@@ -561,7 +561,13 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
               });
             }}
           >
-            Analyze GitHub repository
+            GitHub snapshot
+          </button>
+          <button type="button" className="ml-2 mb-2 rounded-md border border-indigo-400/40 bg-indigo-500/10 px-2 py-1 text-xs text-indigo-200 hover:border-indigo-400" disabled={composerBlocked} onClick={()=>{
+            setInput("/deep " + (input.trim().replace(/^\/(github|deep)\s+/, "") || "yemuxi/AgentFlow"));
+            requestAnimationFrame(()=>textareaRef.current?.focus())
+          }}>
+            Deep analysis
           </button>
           <div className="flex items-end gap-2 rounded-xl border border-slate-700/90 bg-slate-950/90 p-2 focus-within:border-indigo-500/60 focus-within:ring-1 focus-within:ring-indigo-500/30">
             <input
@@ -594,7 +600,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
               placeholder={
                 pendingClarification
                   ? "Execution paused — answer the clarification card above to resume..."
-                  : "Describe a multi-step research, coding, or architecture task... (Enter to send, Shift+Enter for newline)"
+                  : "Ask a question or type /deep owner/repo"
               }
               className="max-h-44 min-h-[36px] flex-1 resize-none bg-transparent py-1.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             />

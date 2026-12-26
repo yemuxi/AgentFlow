@@ -465,6 +465,11 @@ export const ExecutionPanel: React.FC<ExecutionPanelProps> = ({
       <div className="flex-1 overflow-y-auto p-3">
         {activeTab === "execution" && (
           <div className="space-y-4">
+            {eventLogs.filter(x=>["route","verification","usage"].includes(x.action)).slice(-4).map(x=>
+              <details key={x.id} className="rounded-md border-l-2 border-indigo-400 bg-slate-900 p-2 text-xs text-slate-300">
+                <summary className="cursor-pointer">{x.action} · {x.detail.split(" · ")[0]}</summary>
+                <p className="pt-2 break-words">{x.detail}</p>
+              </details>)}
             {/* Section 1: Execution Plan */}
             <section className="rounded-xl border border-slate-800/90 bg-slate-900/60 p-3">
               <div className="flex items-center justify-between">
@@ -566,7 +571,7 @@ export const ExecutionPanel: React.FC<ExecutionPanelProps> = ({
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1.5">
                               <span className={`h-2 w-2 shrink-0 rounded-full ${style.dot}`} />
-                              <span className="truncate text-xs font-semibold text-slate-100">
+                              <span className="break-words text-xs font-semibold text-slate-100">
                                 {sa.title}
                               </span>
                             </div>
@@ -593,7 +598,7 @@ export const ExecutionPanel: React.FC<ExecutionPanelProps> = ({
                         </div>
 
                         {sa.summary && (
-                          <p className="mt-2 line-clamp-4 rounded bg-slate-900/80 px-2 py-1.5 text-[11px] leading-relaxed text-slate-300">
+                          <p className="mt-2 max-h-36 overflow-auto break-words rounded bg-slate-900/80 px-2 py-1.5 text-[11px] leading-relaxed text-slate-300">
                             {sa.summary}
                           </p>
                         )}
