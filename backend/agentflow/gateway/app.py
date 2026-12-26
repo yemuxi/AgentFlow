@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from agentflow.config.settings import AgentFlowSettings, load_settings
 from agentflow.engine.runner import EngineRuntime
-from agentflow.gateway.routers import artifacts_router, platform_router, threads_router
+from agentflow.gateway.routers import artifacts_router, platform_router, threads_router, traces
 
 logger = logging.getLogger(__name__)
 
@@ -104,6 +104,7 @@ def create_app(
         expose_headers=["Content-Disposition"],
     )
 
+    fastapi_app.include_router(traces.router)
     fastapi_app.include_router(platform_router)
     fastapi_app.include_router(threads_router)
     fastapi_app.include_router(artifacts_router)
