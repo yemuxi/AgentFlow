@@ -2,10 +2,14 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
+import os
+import tempfile
 from collections.abc import Sequence
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 from langchain_core.language_models.chat_models import BaseChatModel
@@ -35,6 +39,19 @@ COMPRESSION_SYSTEM_PROMPT = (
 @lru_cache(maxsize=1)
 def _load_tiktoken_encoding() -> Any | None:
     try:
+        # get_encoding downloads the BPE on a cache miss, blocking the event loop.
+        # Only use the validated local cl100k cache. Otherwise use the estimator.
+        cache = os.getenv("TIKTOKEN_CACHE_DIR", os.getenv(
+            "DATA_GYM_CACHE_DIR", str(Path(tempfile.gettempdir()) / "data-gym-cache")
+        ))
+        url = b"https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken"
+        target = Path(cache) / hashlib.sha1(url, usedforsecurity=False).hexdigest()
+        if not cache or not target.is_file():
+            return None
+        if hashlib.sha256(target.read_bytes()).hexdigest() != (
+            "223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7"
+        ):
+            return None
         import tiktoken
 
         return tiktoken.get_encoding("cl100k_base")
@@ -171,7 +188,8 @@ class ContextCompressionMiddleware(AgentMiddleware):
         ctx: MiddlewareContext,
     ) -> list[BaseMessage]:
         enabled, max_tokens, trigger_ratio, keep_recent = self._resolve_params(ctx)
-        if not enabled or not messages:
+        cfg = ctx.settings.execution
+        if not enabled or not messages or cfg.max_tokens is not None or cfg.max_cost_usd is not None:
             return messages
 
         # Separate leading primary system prompt(s) from conversation history

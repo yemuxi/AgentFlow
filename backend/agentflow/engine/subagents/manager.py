@@ -27,6 +27,7 @@ from langchain_core.tools import BaseTool
 from pydantic import BaseModel, Field
 
 from agentflow.config.settings import AgentFlowSettings
+from agentflow.engine.budget import RunBudget, current_budget
 from agentflow.engine.subagents.profiles import (
     FORBIDDEN_SUBAGENT_TOOLS,
     SubagentProfile,
@@ -123,6 +124,7 @@ class _ManagedTask:
     cancel_event: threading.Event = field(default_factory=threading.Event)
     submitted_monotonic: float = field(default_factory=time.monotonic)
     started_monotonic: float | None = None
+    budget: RunBudget | None = None
     permit_held: bool = False
     future: Future[None] | None = None
 
@@ -437,7 +439,15 @@ class SubagentManager:
                 self._release_permit_once(managed)
                 return final_text
 
+            model_name = str(getattr(model, "model_name", None) or managed.model_profile or "unknown")
+            if managed.budget:
+                managed.budget.before_model(model_name)
             response = bound_model.invoke(messages)
+            if managed.budget:
+                _emit_threadsafe(
+                    emit_event, loop, EventType.MIDDLEWARE_EVENT,
+                    managed.budget.usage(model_name, response, managed.record.subagent_id),
+                )
             if not isinstance(response, AIMessage):
                 response = AIMessage(content=str(getattr(response, "content", response)))
             messages.append(response)
@@ -452,6 +462,8 @@ class SubagentManager:
                 if self._is_cancelled(managed, batch_cancel, external_cancel):
                     return final_text
 
+                if managed.budget:
+                    managed.budget.before_tool()
                 tc_name, tc_args, tc_id = _extract_tool_call(tc)
                 _emit_threadsafe(
                     emit_event,
@@ -552,6 +564,7 @@ class SubagentManager:
                     profile=profile,
                     record=record,
                     timeout_seconds=timeout_s,
+                    budget=current_budget.get(),
                     model_profile=model_profile,
                 )
                 self._records[thread_id].append(record)

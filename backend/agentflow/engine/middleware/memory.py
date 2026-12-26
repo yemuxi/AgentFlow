@@ -80,7 +80,9 @@ class MemoryInjectionMiddleware(AgentMiddleware):
                 limit=limit,
             )
         except Exception as exc:  # noqa: BLE001
-            logger.warning("Failed to retrieve long-term memories for user '%s': %s", ctx.user_id, exc)
+            logger.warning(
+                "Failed to retrieve long-term memories for user '%s': %s", ctx.user_id, exc
+            )
             return {}
 
         if items:
@@ -101,7 +103,15 @@ class MemoryInjectionMiddleware(AgentMiddleware):
             return
 
         messages = list(state.get("messages") or [])
-        if not messages:
+        from agentflow.engine.routing import command
+
+        cfg = ctx.settings.execution
+        if (
+            not messages
+            or command(_latest_human_query(messages))
+            or cfg.max_tokens is not None
+            or cfg.max_cost_usd is not None
+        ):
             return
 
         try:

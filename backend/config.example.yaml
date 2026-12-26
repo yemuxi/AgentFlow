@@ -104,3 +104,18 @@ mcp:
 skills:
   directories:
     - skills
+
+# Agent execution. Concurrency remains under subagents.max_concurrency.
+execution:
+  strategy: verified  # single | fixed | adaptive | verified
+  max_seconds: 180
+  max_subagents: 6
+  max_tool_calls: 36
+  max_tokens: null
+  max_cost_usd: null
+  max_retries: 1
+  repair_seconds: 8
+  # Key by exact model ID. Each USD price requires input_per_million,
+  # output_per_million, source and updated (YYYY-MM-DD); cached_per_million optional.
+  # Guardrails inspect returned usage between calls, not provider billing limits.
+  prices: {}

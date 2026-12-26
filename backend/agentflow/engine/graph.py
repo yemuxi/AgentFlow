@@ -14,7 +14,6 @@ from langchain_core.messages import (
     AIMessage,
     AIMessageChunk,
     BaseMessage,
-    HumanMessage,
     SystemMessage,
     ToolMessage,
 )
@@ -25,12 +24,15 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
 from agentflow.config.settings import AgentFlowSettings
+from agentflow.engine.budget import RunBudget, current_budget
 from agentflow.engine.middleware.base import (
     MiddlewareChain,
     MiddlewareContext,
     ToolCallRequest,
 )
+from agentflow.engine.routing import calculate, current_turn, decide, planned_response
 from agentflow.engine.state import AgentState
+from agentflow.engine.verification import verified_sources, verify
 from agentflow.events import EventType
 
 logger = logging.getLogger(__name__)
@@ -115,21 +117,10 @@ def _check_cancelled(cancel_event: threading.Event | None) -> None:
 
 
 def _github_command(history: list[BaseMessage]) -> AIMessage | None:
-    """Route explicit repository commands identically for every model profile."""
-    if not history:
-        return None
-    last = history[-1]
-    if isinstance(last, HumanMessage):
-        parts = str(last.content).strip().split(maxsplit=1)
-        if parts and parts[0].lower() == "/github":
-            return AIMessage(content="", tool_calls=[{
-                "name": "github_repository",
-                "args": {"repository": parts[1] if len(parts) > 1 else ""},
-                "id": "github_command_" + uuid4().hex,
-            }])
-    if (isinstance(last, ToolMessage) and last.name == "github_repository"
-            and last.tool_call_id.startswith("github_command_")):
-        return AIMessage(content=str(last.content))
+    """Compatibility entry point for the original explicit repository shortcut."""
+    query, _ = current_turn(history)
+    if query.split(maxsplit=1)[:1] and query.split(maxsplit=1)[0].lower() == "/github":
+        return planned_response(history, {})
     return None
 
 
@@ -152,7 +143,12 @@ def build_lead_agent_graph(
         settings=AgentFlowSettings(),
         emit_event=_noop_emit,
     )
+    cfg = active_ctx.settings.execution
+    budget = RunBudget(cfg)
+    model_name = str(getattr(model, "model_name", None) or "unknown")
     tool_list = list(tools)
+    if tool_list and not any(t.name == "calculate" for t in tool_list):
+        tool_list.append(calculate)
     tools_by_name: dict[str, BaseTool] = {tool.name: tool for tool in tool_list}
 
     async def prepare_node(state: AgentState) -> dict[str, Any]:
@@ -167,10 +163,36 @@ def build_lead_agent_graph(
             result.setdefault("model_profile", active_ctx.model_profile)
         return result
 
+    async def router_node(state: AgentState) -> dict[str, Any]:
+        _check_cancelled(cancel_event)
+        query, _ = current_turn(state.get("messages", []))
+        models = active_ctx.settings.models
+        profile = active_ctx.model_profile or models.role_routing.lead or models.default_profile
+        try:
+            route = decide(query, cfg, set(tools_by_name), profile).model_dump()
+        except Exception:
+            logger.exception("Routing failed; falling back to lead agent")
+            route = {
+                "route_type": "SINGLE_AGENT",
+                "selected_agents": [],
+                "selected_tools": [],
+                "complexity_level": "unknown",
+                "model_profile": profile,
+                "confidence": 0,
+                "strategy": cfg.strategy,
+                "reason_summary": "router fallback",
+            }
+        await active_ctx.emit_event(
+            EventType.MIDDLEWARE_EVENT, {"middleware": "router", "action": "route", **route}
+        )
+        return {"route": route, "verification": {}}
+
+    async def verifier_node(state: AgentState) -> dict[str, Any]:
+        _check_cancelled(cancel_event)
+        return await verify(state, active_ctx, can_retry=budget.tools < cfg.max_tool_calls)
+
     async def agent_node(state: AgentState) -> dict[str, Any]:
         _check_cancelled(cancel_event)
-        if model is None:
-            raise RuntimeError("No ChatModel configured for Lead Agent graph execution")
 
         # When resuming directly into tools_node -> agent_node after a checkpoint interrupt,
         # prepare_node was not re-entered; lazily run before_agent once and preserve any updates.
@@ -181,19 +203,25 @@ def build_lead_agent_graph(
 
         system_content = _build_system_prompt(base_system_prompt, active_ctx.system_prompt_parts)
         history_messages = list(state.get("messages") or [])
-        if "github_repository" in tools_by_name:
-            reply = _github_command(history_messages)
-            if reply is not None:
-                if reply.content:
-                    await active_ctx.emit_event(
-                        EventType.TOKEN, {"token": reply.content, "content": reply.content}
-                    )
-                return {**lazy_updates, "messages": [reply]}
+        route = state.get("route", {})
+        reply = planned_response(history_messages, route)
+        if reply is not None:
+            return {**lazy_updates, "messages": [reply]}
+        if model is None:
+            raise RuntimeError("No ChatModel configured for Lead Agent graph execution")
+        budget.before_model(model_name)
 
         llm_messages: list[BaseMessage] = [SystemMessage(content=system_content), *history_messages]
         llm_messages = await chain.run_before_model(llm_messages, state, active_ctx)
 
-        bound_model: Any = model.bind_tools(tool_list) if tool_list else model
+        allow_dispatch = (
+            cfg.strategy != "single"
+            and budget.workers < cfg.max_subagents
+            and not route.get("selected_agents")
+            and route.get("confidence", 1) > 0
+        )
+        available = [t for t in tool_list if t.name != "dispatch_subagents" or allow_dispatch]
+        bound_model: Any = model.bind_tools(available) if available else model
 
         accumulated: AIMessageChunk | None = None
         async for chunk in bound_model.astream(llm_messages):
@@ -218,6 +246,7 @@ def build_lead_agent_graph(
                     tool_calls=list(chunk.tool_calls),
                     additional_kwargs=dict(chunk.additional_kwargs),
                     response_metadata=dict(chunk.response_metadata),
+                    usage_metadata=chunk.usage_metadata,
                 )
 
         if accumulated is None:
@@ -228,8 +257,12 @@ def build_lead_agent_graph(
                 tool_calls=list(accumulated.tool_calls),
                 additional_kwargs=dict(accumulated.additional_kwargs),
                 response_metadata=dict(accumulated.response_metadata),
+                usage_metadata=accumulated.usage_metadata,
             )
 
+        await active_ctx.emit_event(
+            EventType.MIDDLEWARE_EVENT, budget.usage(model_name, ai_response)
+        )
         ai_response = await chain.run_after_model(ai_response, state, active_ctx)
 
         state_update: dict[str, Any] = dict(lazy_updates)
@@ -285,9 +318,26 @@ def build_lead_agent_graph(
                         additional_kwargs={"tool_error": True},
                     )
                 try:
-                    raw_result = await tool_obj.ainvoke(req.tool_args)
+                    tasks = (
+                        req.tool_args.get("tasks")
+                        if req.tool_name == "dispatch_subagents"
+                        else None
+                    )
+                    if tasks is not None and cfg.strategy == "single":
+                        raise ValueError("Subagents disabled by single-agent policy")
+                    budget.before_tool(len(tasks) if isinstance(tasks, list) else 0)
+                    marker = current_budget.set(budget)
+                    try:
+                        if req.tool_call_id.startswith("repair_"):
+                            async with asyncio.timeout(cfg.repair_seconds):
+                                raw_result = await tool_obj.ainvoke(req.tool_args)
+                        else:
+                            raw_result = await tool_obj.ainvoke(req.tool_args)
+                    finally:
+                        current_budget.reset(marker)
                     return ToolMessage(
                         content=str(raw_result),
+                        additional_kwargs=await verified_sources(req.tool_name, str(raw_result), active_ctx),
                         tool_call_id=req.tool_call_id,
                         name=req.tool_name,
                     )
@@ -311,6 +361,19 @@ def build_lead_agent_graph(
             # CRITICAL: Never catch GraphInterrupt / GraphBubbleUp here!
             tool_msg = await chain.run_wrap_tool_call(request, _execute_tool, active_ctx)
             tool_messages.append(tool_msg)
+            if tc_name == "dispatch_subagents":
+                route = state.get("route", {})
+                if tool_msg.additional_kwargs.get("tool_error"):
+                    new_type, reason = "SINGLE_AGENT", "delegation failed; lead fallback"
+                else:
+                    new_type, reason = "MULTI_AGENT", "lead requested delegation"
+                if new_type != route.get("route_type"):
+                    revised = {**route, "route_type": new_type, "reason_summary": reason}
+                    working_state["route"] = revised
+                    await active_ctx.emit_event(
+                        EventType.MIDDLEWARE_EVENT,
+                        {"middleware": "router", "action": "route", **revised},
+                    )
 
             if is_replayed_clarification:
                 active_ctx.extra["_is_resume"] = False
@@ -349,9 +412,9 @@ def build_lead_agent_graph(
                     )
 
             output_text = str(tool_msg.content)
-            error_flag = bool(tool_msg.additional_kwargs.get("tool_error")) or _is_tool_error_output(
-                output_text
-            )
+            error_flag = bool(
+                tool_msg.additional_kwargs.get("tool_error")
+            ) or _is_tool_error_output(output_text)
             await active_ctx.emit_event(
                 EventType.TOOL_END,
                 {
@@ -366,6 +429,8 @@ def build_lead_agent_graph(
             "messages": tool_messages,
             "pending_clarification": None,
         }
+        if "route" in working_state:
+            updates["route"] = working_state["route"]
         if "latest_plan" in active_ctx.extra:
             updates["plan"] = list(active_ctx.extra["latest_plan"])
         if "loop_history" in active_ctx.extra:
@@ -382,29 +447,37 @@ def build_lead_agent_graph(
         await chain.run_after_agent(state, active_ctx)
         return {}
 
-    def _route_after_agent(state: AgentState) -> Literal["tools_node", "finalize_node"]:
+    def _route_after_agent(state: AgentState) -> Literal["tools_node", "verifier_node"]:
         messages = state.get("messages") or []
         if messages and isinstance(messages[-1], AIMessage) and messages[-1].tool_calls:
             return "tools_node"
-        return "finalize_node"
+        return "verifier_node"
 
     builder = StateGraph(AgentState)
     builder.add_node("prepare_node", prepare_node)
+    builder.add_node("router_node", router_node)
+    builder.add_node("verifier_node", verifier_node)
     builder.add_node("agent_node", agent_node)
     builder.add_node("tools_node", tools_node)
     builder.add_node("finalize_node", finalize_node)
 
     builder.add_edge(START, "prepare_node")
-    builder.add_edge("prepare_node", "agent_node")
+    builder.add_edge("prepare_node", "router_node")
+    builder.add_edge("router_node", "agent_node")
     builder.add_conditional_edges(
         "agent_node",
         _route_after_agent,
         {
             "tools_node": "tools_node",
-            "finalize_node": "finalize_node",
+            "verifier_node": "verifier_node",
         },
     )
     builder.add_edge("tools_node", "agent_node")
+    builder.add_conditional_edges(
+        "verifier_node",
+        lambda state: bool(state["verification"]["retry_pending"]),
+        {True: "tools_node", False: "finalize_node"},
+    )
     builder.add_edge("finalize_node", END)
 
     return builder.compile(checkpointer=checkpointer)

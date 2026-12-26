@@ -179,7 +179,28 @@ class SkillsConfig(BaseModel):
         return dirs
 
 
+class ModelPrice(BaseModel):
+    input_per_million: float = Field(ge=0, allow_inf_nan=False)
+    output_per_million: float = Field(ge=0, allow_inf_nan=False)
+    cached_per_million: float | None = Field(None, ge=0, allow_inf_nan=False)
+    source: str = Field(min_length=1)
+    updated: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+
+
+class ExecutionConfig(BaseModel):
+    strategy: Literal["single", "fixed", "adaptive", "verified"] = "verified"
+    max_seconds: float = Field(180, gt=0)
+    max_tool_calls: int = Field(36, ge=0)
+    max_subagents: int = Field(6, ge=0)
+    max_tokens: int | None = Field(None, ge=0)
+    max_cost_usd: float | None = Field(None, ge=0, allow_inf_nan=False)
+    prices: dict[str, ModelPrice] = Field(default_factory=dict)
+    max_retries: int = Field(1, ge=0, le=3)
+    repair_seconds: float = Field(8, gt=0)
+
+
 class AgentFlowSettings(BaseModel):
+    execution: ExecutionConfig = Field(default_factory=ExecutionConfig)
     mode: Literal["embedded", "distributed"] = "embedded"
     models: ModelsConfig = Field(default_factory=ModelsConfig)
     search: SearchConfig = Field(default_factory=SearchConfig)

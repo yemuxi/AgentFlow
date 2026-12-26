@@ -46,6 +46,7 @@ from agentflow.engine.subagents import (
     filter_tools_for_profile,
 )
 from agentflow.events import AgentEvent, EngineCommand, EngineCommandType, EventType
+from agentflow.github import build_deep_tool
 from agentflow.mcp.manager import MCPManager
 from agentflow.memory.extractor import AsyncMemoryExtractor
 from agentflow.models.factory import create_chat_model
@@ -54,6 +55,7 @@ from agentflow.observability.store import TraceStore
 from agentflow.persistence.checkpointer import CheckpointerManager
 from agentflow.persistence.memory_store import MemoryItem, MemoryStore
 from agentflow.persistence.thread_store import ThreadStore
+from agentflow.rag import build_search_tool
 from agentflow.sandbox.base import SandboxProvider
 from agentflow.sandbox.factory import create_sandbox
 from agentflow.sandbox.tools import build_sandbox_tools
@@ -614,10 +616,12 @@ class EngineRuntime:
             on_skill_loaded=_on_skill_loaded
         )
         mcp_tools = self.mcp_manager.get_tools()
+        knowledge = build_search_tool(self.settings, cmd.user_id)
 
         subagent_candidate_tools: list[BaseTool] = [
             *sandbox_tools,
             *search_tools,
+            knowledge,
             *mcp_tools,
         ]
 
@@ -637,7 +641,9 @@ class EngineRuntime:
         return [
             *sandbox_tools,
             *search_tools,
+            knowledge,
             github_repository,
+            build_deep_tool(self.settings, cmd.user_id),
             planning_tool,
             clarification_tool,
             load_skill_tool,
@@ -698,6 +704,8 @@ class EngineRuntime:
         config: dict[str, Any] = {"configurable": {"thread_id": cmd.thread_id}}
         effective_profile = await self._resolve_effective_model_profile(cmd, config)
 
+        if effective_profile in self.settings.models.profiles:
+            trace.data["model"] = self.settings.models.profiles[effective_profile].model
         ctx = MiddlewareContext(
             thread_id=cmd.thread_id,
             user_id=cmd.user_id,

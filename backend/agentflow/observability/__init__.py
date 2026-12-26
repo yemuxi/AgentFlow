@@ -92,6 +92,7 @@ class Trace:
             for key in ("input_tokens", "output_tokens", "cache_tokens", "cost_usd"):
                 value = d.get(key)
                 span[key] = value if isinstance(value, (int, float)) and 0 <= value < 1e15 else None
+            span["cost_source"] = "estimated" if span["cost_usd"] is not None else "unknown"
             self.calls.append(span)
         elif kind == "run_started":
             self.open["lead"] = event.id
@@ -127,6 +128,7 @@ class Trace:
             for key in ("input_tokens", "output_tokens", "cache_tokens", "cost_usd"):
                 values = [call[key] for call in self.calls]
                 row[key] = sum(values) if values and None not in values else None
+            row["cost_source"] = "estimated" if row["cost_usd"] is not None else "unknown"
             row["total_tokens"] = (
                 None
                 if None in (row["input_tokens"], row["output_tokens"])
