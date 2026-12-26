@@ -1,0 +1,59 @@
+{
+  "model": "agentflow-demo-v1",
+  "started_at": "2026-12-26T15:42:54.670210+00:00",
+  "latency_ms": 4147.97,
+  "model_calls": 2,
+  "retry_count": 0,
+  "total_tokens": null,
+  "cost_usd": null,
+  "strategy": "verified",
+  "spans": [
+    {
+      "kind": "run_started",
+      "start_ms": 0.0,
+      "end_ms": 0.0
+    },
+    {
+      "kind": "route",
+      "start_ms": 35.4,
+      "end_ms": 35.4,
+      "route": "MULTI_AGENT",
+      "complexity": "complex"
+    },
+    {
+      "kind": "tool_start",
+      "start_ms": 35.4,
+      "end_ms": 4098.24,
+      "tool": "github_deep"
+    },
+    {
+      "kind": "tool_start",
+      "start_ms": 4103.27,
+      "end_ms": 4131.03,
+      "tool": "dispatch_subagents"
+    },
+    {
+      "kind": "subagent_update",
+      "start_ms": 4107.55,
+      "end_ms": 4118.38,
+      "profile": "structure"
+    },
+    {
+      "kind": "subagent_update",
+      "start_ms": 4109.86,
+      "end_ms": 4118.38,
+      "profile": "evidence"
+    },
+    {
+      "kind": "verification",
+      "start_ms": 4134.32,
+      "end_ms": 4134.32,
+      "passed": true
+    },
+    {
+      "kind": "done",
+      "start_ms": 4147.97,
+      "end_ms": 4147.97
+    }
+  ]
+}

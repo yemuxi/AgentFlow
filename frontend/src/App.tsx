@@ -3,6 +3,7 @@ import { api } from "./api/client";
 import { ChatWorkspace } from "./components/ChatWorkspace";
 import { ExecutionPanel } from "./components/ExecutionPanel";
 import { PlatformDrawer } from "./components/PlatformDrawer";
+import { Workbench, type View } from "./components/Workbench";
 import { Sidebar } from "./components/Sidebar";
 import { useAgentStream } from "./hooks/useAgentStream";
 import type {
@@ -51,6 +52,7 @@ export const App: React.FC = () => {
   const [checkpointsLoading, setCheckpointsLoading] = useState(false);
 
   // Platform Extensions (Memory / Skills / MCP)
+  const [view, setView] = useState<View>();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerTab, setDrawerTab] = useState<PlatformDrawerTab>("memory");
   const [memories, setMemories] = useState<MemoryItem[]>([]);
@@ -568,6 +570,7 @@ export const App: React.FC = () => {
       {/* Desktop Left Sidebar */}
       <div className="hidden h-full w-[268px] shrink-0 lg:block">
         <Sidebar
+          onView={(v) => {setMobileLeftOpen(false);setView(v)}}
           threads={threads}
           activeThreadId={activeThreadId}
           health={health}
@@ -591,6 +594,7 @@ export const App: React.FC = () => {
           />
           <div className="relative z-10 h-full w-[280px] max-w-[85vw]">
             <Sidebar
+          onView={(v) => {setMobileLeftOpen(false);setView(v)}}
               threads={threads}
               activeThreadId={activeThreadId}
               health={health}
@@ -696,6 +700,7 @@ export const App: React.FC = () => {
       )}
 
       {/* Platform Extensions Drawer (Memory / Skills / MCP) */}
+      {view && <Workbench view={view} close={()=>setView(undefined)} send={(s)=>{setView(undefined);void handleSendMessage(s)}}/>}
       <PlatformDrawer
         open={drawerOpen}
         activeTab={drawerTab}

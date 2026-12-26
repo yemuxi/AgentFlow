@@ -83,6 +83,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
+          img: ({alt}) => <span>{alt || "External image omitted"}</span>,
           pre({ children }) {
             return <>{children}</>;
           },

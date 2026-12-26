@@ -29,6 +29,9 @@ dependencies = [
     "tiktoken>=0.8.0",
     "mcp>=1.2.0",
     "ddgs>=7.0.0",
+    "numpy>=1.26,<3",
+    "pypdf>=6.9,<8",
+    "defusedxml>=0.7,<1",
     "beautifulsoup4>=4.12.3",
 ]
 

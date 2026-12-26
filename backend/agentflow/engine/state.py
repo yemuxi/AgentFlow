@@ -12,6 +12,8 @@ class AgentState(TypedDict, total=False):
     """Persistent state tracked across LangGraph checkpoints for a conversation thread."""
 
     messages: Annotated[list[BaseMessage], add_messages]
+    route: dict[str, Any]
+    verification: dict[str, Any]
     thread_id: str
     user_id: str
     run_id: str

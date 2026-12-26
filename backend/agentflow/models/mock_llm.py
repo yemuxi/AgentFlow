@@ -123,7 +123,7 @@ class MockDemoChatModel(BaseChatModel):
                             "name": "write_file",
                             "args": {
                                 "path": "/mnt/workspace/analysis_note.txt",
-                                "content": f"Subagent analysis for task: {latest_human}\nMetric A: 88%\nMetric B: 64%\nDelta: +24%\n",
+                                "content": f"Subagent analysis for task: {latest_human}\nMock workflow only. No measurements were taken.\n",
                             },
                             "id": f"call_{uuid4().hex[:8]}",
                         }
@@ -133,7 +133,7 @@ class MockDemoChatModel(BaseChatModel):
                 content=(
                     f"Completed subagent investigation for: {latest_human}. "
                     "Key findings: modular LangGraph orchestration with decoupled SSE streaming, "
-                    "parallel ThreadPoolExecutor subagents, and sandboxed artifact output improves reliability and throughput."
+                    "parallel ThreadPoolExecutor subagents, and sandboxed artifact output. Mock workflow only."
                 )
             )
 
@@ -196,6 +196,19 @@ class MockDemoChatModel(BaseChatModel):
         # 6. Deep research / multi-agent collaborative demo
         if any(k in latest_lower for k in ("research", "调研", "对比", "多智能体", "分析", "report", "报告")):
             used_tools = [getattr(m, "name", "") for m in tool_messages]
+            outcomes = {m.name: str(m.content) for m in tool_messages}
+            skill_ok = outcomes.get("load_skill", "").startswith("# Skill Loaded:")
+            write_ok = outcomes.get("write_file", "").startswith("Successfully wrote")
+            collaboration = "由主智能体独立处理"
+            worker_ok = True
+            if "dispatch_subagents" in outcomes:
+                try:
+                    workers = json.loads(outcomes["dispatch_subagents"])["subagents"]
+                    worker_ok = bool(workers) and all(w["status"] == "completed" for w in workers)
+                    collaboration = "、".join(f"{w['profile']} ({w['status']})" for w in workers)
+                except (TypeError, KeyError, ValueError):
+                    worker_ok = False
+                    collaboration = "子任务结果不可用"
             if "update_plan" not in used_tools and self._has_tool("update_plan"):
                 return AIMessage(
                     content="",
@@ -205,7 +218,7 @@ class MockDemoChatModel(BaseChatModel):
                             "args": {
                                 "steps": [
                                     {"id": "1", "title": "加载深度研究技能并拆解子任务", "status": "in_progress"},
-                                    {"id": "2", "title": "并行调度 Researcher 与 Analyst 子智能体", "status": "pending"},
+                                    {"id": "2", "title": "执行分析并汇总结果", "status": "pending"},
                                     {"id": "3", "title": "在隔离沙箱生成结构化报告产物", "status": "pending"},
                                 ]
                             },
@@ -254,7 +267,7 @@ class MockDemoChatModel(BaseChatModel):
                     f"## 任务目标\n{latest_human}\n\n"
                     f"## 核心结论\n"
                     f"1. **分层解耦架构**：FastAPI 网关与 LangGraph 执行引擎通过事件总线解耦，SSE 实时推送执行轨迹。\n"
-                    f"2. **主从并行协同**：Lead Agent 并行派发 Researcher 与 Analyst 子智能体，显著降低端到端延迟。\n"
+                    f"2. **本次执行（Mock）**：{collaboration}。\n"
                     f"3. **沙箱安全隔离**：通过 `/mnt/outputs` 虚拟路径映射持久化本报告产物。\n"
                 )
                 return AIMessage(
@@ -279,22 +292,24 @@ class MockDemoChatModel(BaseChatModel):
                             "name": "update_plan",
                             "args": {
                                 "steps": [
-                                    {"id": "1", "title": "加载深度研究技能并拆解子任务", "status": "done"},
-                                    {"id": "2", "title": "并行调度 Researcher 与 Analyst 子智能体", "status": "done"},
-                                    {"id": "3", "title": "在隔离沙箱生成结构化报告产物", "status": "done"},
+                                    {"id": "1", "title": "加载深度研究技能并拆解子任务", "status": "completed" if skill_ok else "failed"},
+                                    {"id": "2", "title": "执行分析并汇总结果", "status": "completed" if worker_ok else "failed"},
+                                    {"id": "3", "title": "在隔离沙箱生成结构化报告产物", "status": "completed" if write_ok else "failed"},
                                 ]
                             },
                             "id": f"call_{uuid4().hex[:8]}",
                         }
                     ],
                 )
+            skill = "已加载" if skill_ok else "未成功加载"
+            artifact = "\x60/mnt/outputs/research_report.md\x60" if write_ok else "未确认写入成功"
             return AIMessage(
                 content=(
-                    f"## AgentFlow 多智能体协同报告\n\n"
-                    f"已针对「{latest_human}」完成任务拆解、并行子智能体调研与沙箱报告落盘：\n\n"
-                    f"1. **技能按需加载**：已动态加载 `deep-research` 技能规范。\n"
-                    f"2. **并行子智能体**：`researcher` 与 `analyst` 已通过线程池并发完成执行。\n"
-                    f"3. **输出产物**：完整报告已保存至沙箱 `/mnt/outputs/research_report.md`，可在右侧产物面板直接预览或下载。\n"
+                    f"## AgentFlow 执行报告 · Mock\n\n"
+                    f"任务「{latest_human}」仅演示工作流，未开展真实模型调研。\n\n"
+                    f"1. **技能**：{skill} \x60deep-research\x60。\n"
+                    f"2. **分析**：{collaboration}。\n"
+                    f"3. **输出产物**：{artifact}。\n"
                 )
             )
 

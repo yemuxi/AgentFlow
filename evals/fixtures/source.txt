@@ -1,0 +1,142 @@
+https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py
+L570     def _build_middleware_chain(self) -> MiddlewareChain:
+L571         return MiddlewareChain(
+L572             [
+L573                 DanglingToolCallFixMiddleware(),
+L574                 MemoryInjectionMiddleware(self.memory_store, self.memory_extractor),
+L575                 SkillInjectionMiddleware(self.skills_registry),
+L576                 TaskPlanningMiddleware(),
+L577                 ContextCompressionMiddleware(),
+L578                 LoopDetectionMiddleware(),
+L579                 ClarificationMiddleware(),
+L580             ]
+L581         )
+L582
+https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/events.py
+L29 class AgentEvent(BaseModel):
+L30     """Structured real-time execution event emitted by the Engine and streamed over SSE."""
+L31
+L32     id: str = Field(default_factory=lambda: uuid4().hex)
+L33     thread_id: str
+L34     run_id: str
+L35     type: EventType
+L36     data: dict[str, Any] = Field(default_factory=dict)
+L37     timestamp: str = Field(
+L38         default_factory=lambda: datetime.now(UTC).isoformat()
+L39     )
+L40
+L41     def to_sse_dict(self) -> dict[str, str]:
+L42         return {
+L43             "id": self.id,
+L44             "event": self.type.value,
+L45             "data": self.model_dump_json(),
+L46         }
+https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py
+L385     def _route_after_agent(state: AgentState) -> Literal["tools_node", "finalize_node"]:
+L386         messages = state.get("messages") or []
+L387         if messages and isinstance(messages[-1], AIMessage) and messages[-1].tool_calls:
+L388             return "tools_node"
+L389         return "finalize_node"
+L390
+L391     builder = StateGraph(AgentState)
+L392     builder.add_node("prepare_node", prepare_node)
+L393     builder.add_node("agent_node", agent_node)
+L394     builder.add_node("tools_node", tools_node)
+L395     builder.add_node("finalize_node", finalize_node)
+L396
+L397     builder.add_edge(START, "prepare_node")
+L398     builder.add_edge("prepare_node", "agent_node")
+L399     builder.add_conditional_edges(
+L400         "agent_node",
+L401         _route_after_agent,
+L402         {
+L403             "tools_node": "tools_node",
+L404             "finalize_node": "finalize_node",
+L405         },
+L406     )
+L407     builder.add_edge("tools_node", "agent_node")
+L408     builder.add_edge("finalize_node", END)
+L409
+L410     return builder.compile(checkpointer=checkpointer)
+https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py
+L209         # do not starve newly eligible work once semaphore permits are reclaimed.
+L210         pool_workers = max(self.max_concurrency * 2, self.max_concurrency + 2)
+L211         self._executor = ThreadPoolExecutor(
+L212             max_workers=pool_workers,
+L213             thread_name_prefix="agentflow-subagent",
+L214         )
+L215         self._lock = threading.RLock()
+L216         self._records: dict[str, list[SubagentRecord]] = defaultdict(list)
+L217         self._thread_cancel_events: dict[str, set[threading.Event]] = defaultdict(set)
+L218         self._shutdown = False
+L219
+L220     def _create_subagent_model(self, model_profile: str | None = None) -> BaseChatModel:
+L221         if self._model_factory is not None:
+https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/routers/threads.py
+L282                 yield event.to_sse_dict()
+L283         except asyncio.CancelledError:
+L284             logger.debug("SSE stream cancelled for thread '%s'", thread_id)
+L285             raise
+L286         finally:
+L287             aclose = getattr(subscription, "aclose", None)
+L288             if callable(aclose):
+L289                 try:
+L290                     await aclose()
+L291                 except Exception:
+L292                     logger.debug(
+L293                         "Error closing SSE subscription for thread '%s'",
+L294                         thread_id,
+L295                         exc_info=True,
+L296                     )
+L297
+L298     return EventSourceResponse(
+L299         event_generator(),
+L300         ping=15,
+L301         headers={
+L302             "Cache-Control": "no-cache",
+L303             "X-Accel-Buffering": "no",
+L304         },
+https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/config/settings.py
+L120 class SubagentsConfig(BaseModel):
+L121     max_concurrency: int = 3
+L122     default_timeout_seconds: float = 120.0
+L123     max_steps_per_subagent: int = 12
+L124
+https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/tools/github.py
+L31 async def fetch(client: httpx.AsyncClient, url: str, *, raw=False):
+L32     headers = {"Accept": "application/vnd.github.raw+json"} if raw else {}
+L33     try:
+L34         async with client.stream("GET", url, headers=headers) as response:
+L35             if response.status_code == 404:
+L36                 raise Unavailable("Not found or not public")
+L37             if response.status_code in (403, 429):
+L38                 raise Unavailable("GitHub rate limit or access denied. Retry later.")
+L39             if response.status_code != 200:
+L40                 raise Unavailable(f"GitHub HTTP {response.status_code}")
+L41             if raw:
+L42                 data = bytearray()
+L43                 async for chunk in response.aiter_bytes(4096):
+https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/models/factory.py
+L38     """Instantiate a ChatModel for the given role or explicit profile override."""
+L39     if profile_override:
+L40         if profile_override not in settings.models.profiles:
+L41             raise KeyError(f"Unknown model profile: {profile_override}")
+L42         profile: ModelProfile = settings.models.profiles[profile_override]
+L43     else:
+L44         profile = settings.models.get_profile(role)
+L45
+L46     if profile.provider == "mock":
+L47         return MockDemoChatModel(model_name=profile.model)
+L48
+https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/bus/memory_bus.py
+L47     async def publish_event(self, event: AgentEvent) -> None:
+L48         self._history[event.thread_id].append(event)
+L49         for q in list(self._subscribers.get(event.thread_id, ())):
+L50             await q.put(event)
+L51
+https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/sandbox/tools.py
+L133     def _read_file(path: str, max_chars: int = 32000) -> str:
+L134         try:
+L135             return sandbox.read_file(thread_id=thread_id, virtual_path=path, max_chars=max_chars)
+L136         except (SandboxSecurityError, FileNotFoundError, IsADirectoryError, OSError) as exc:
+L137             return f"Error: {exc}"

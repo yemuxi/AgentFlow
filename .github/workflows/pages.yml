@@ -1,0 +1,39 @@
+name: Publish AgentFlow showcase
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - docs/index.html
+      - docs/showcase/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: agentflow-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Package static files only
+        run: |
+          mkdir site
+          cp docs/index.html site/
+          cp -R docs/showcase site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - uses: actions/deploy-pages@v5
+        id: publish

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" role="img">
+<title>MOCK · agentflow-demo-v1 · 600 runs · 2026-12-26</title>
+<rect width="900" height="320" rx="16" fill="#101b33"/>
+<g font-family="system-ui, sans-serif" fill="#f1f5f9">
+<text x="30" y="40" font-size="21">MOCK · agentflow-demo-v1 · 600 runs · 2026-12-26</text>
+<text x="160" y="81">Task success</text><text x="535" y="81">Mean latency</text>
+<text x="30" y="124">single</text>
+<rect x="160" y="110" width="85.9" height="16" rx="4" fill="#5eead4"/>
+<text x="257.9" y="124">37.3%</text>
+<rect x="535" y="110" width="151.3" height="16" rx="4" fill="#93c5fd"/>
+<text x="698.3" y="124">70.3 ms</text>
+<text x="30" y="168">fixed</text>
+<rect x="160" y="154" width="95.1" height="16" rx="4" fill="#5eead4"/>
+<text x="267.1" y="168">41.3%</text>
+<rect x="535" y="154" width="200.0" height="16" rx="4" fill="#93c5fd"/>
+<text x="747.0" y="168">92.9 ms</text>
+<text x="30" y="212">adaptive</text>
+<rect x="160" y="198" width="95.1" height="16" rx="4" fill="#5eead4"/>
+<text x="267.1" y="212">41.3%</text>
+<rect x="535" y="198" width="170.3" height="16" rx="4" fill="#93c5fd"/>
+<text x="717.3" y="212">79.1 ms</text>
+<text x="30" y="256">verified</text>
+<rect x="160" y="242" width="107.3" height="16" rx="4" fill="#5eead4"/>
+<text x="279.3" y="256">46.7%</text>
+<rect x="535" y="242" width="170.2" height="16" rx="4" fill="#93c5fd"/>
+<text x="717.2" y="256">79.1 ms</text>
+</g></svg>

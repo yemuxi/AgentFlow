@@ -1,0 +1,7 @@
+day,site,orders,returns,sales,staff
+Mon,East,12,1,240,3
+Mon,West,8,0,200,2
+Tue,East,14,2,280,4
+Tue,West,6,1,180,2
+Wed,East,15,0,330,3
+Wed,West,5,1,125,1

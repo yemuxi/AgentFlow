@@ -1,223 +1,115 @@
 # AgentFlow
 
-<p align="center">
-  <strong>A Production-Grade Multi-Agent Collaborative Task Execution Platform Built on LangGraph</strong>
-</p>
+**基于 LangGraph 的自适应多智能体协作与代码仓库深度分析平台**
 
-<p align="center">
-  <a href="https://github.com/yemuxi/AgentFlow/actions/workflows/ci.yml"><img src="https://github.com/yemuxi/AgentFlow/actions/workflows/ci.yml/badge.svg?branch=main" alt="AgentFlow CI"></a>
-  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+"></a>
-  <a href="https://github.com/langchain-ai/langgraph"><img src="https://img.shields.io/badge/LangGraph-Multi--Agent-1C3C3C?logo=langchain&logoColor=white" alt="LangGraph"></a>
-  <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-SSE%20Gateway-009688?logo=fastapi&logoColor=white" alt="FastAPI"></a>
-  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React%2018-TypeScript%20%2B%20Tailwind-61DAFB?logo=react&logoColor=black" alt="React 18"></a>
-  <a href="https://modelcontextprotocol.io/"><img src="https://img.shields.io/badge/MCP-Tool%20Bridge-6E40C9" alt="MCP"></a>
-  <a href="#license"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
-</p>
+[![CI](https://github.com/yemuxi/AgentFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/yemuxi/AgentFlow/actions/workflows/ci.yml)
+[![MIT](https://img.shields.io/badge/license-MIT-15836b)](LICENSE)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3572a5)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6)
+![LangGraph](https://img.shields.io/badge/LangGraph-StateGraph-146754)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ed)
 
-<p align="center">
-  <strong>English</strong> | <a href="./README_zh.md">简体中文</a>
-</p>
+[简体中文](README.md) · [English](README_zh.md) · **[交互演示](https://yemuxi.github.io/AgentFlow/)** · [本地展示文件](docs/index.html) · [评测报告](evals/reports/mock/report.md)
 
----
+输入 `/deep yemuxi/AgentFlow`，查看入口文件、依赖和调用位置，点击引用就能回到固定提交的源码。继续在知识库中追问，或切换到运行监控，查看哪些步骤并行、哪些工具失败、哪些结果经过纠错。
 
-**AgentFlow** is a full-stack, extensible multi-agent execution platform designed for complex research, data analysis, and structured report generation. Built on **LangGraph**, **FastAPI**, **React 18**, **MCP (Model Context Protocol)**, and **Progressive-Disclosure Skills**, AgentFlow runs seamlessly in both **Zero-Dependency Local Demo Mode** (SQLite + In-Memory EventBus + Built-in Mock LLM) and **Distributed Production Mode** (Nginx + FastAPI Gateway + Standalone Engine Workers + Redis Streams + PostgreSQL + Docker Sandbox).
+[![AgentFlow · Offline replay](docs/images/showcase.png)](https://yemuxi.github.io/AgentFlow/)
 
----
+> 静态演示回放一次使用 Mock 模型和真实 Git 对象的执行。页面无需密钥，支持中英文切换、逐步播放和查看原始指标。
 
-## GitHub Repository Intelligence
+## 从提问到证据
 
-Click **Analyze GitHub repository** in chat, replace the selected example and press Enter. Try `/github microsoft/vscode` or `/github https://github.com/yemuxi/AgentFlow`. Even the mock profile runs this command against the live public GitHub REST API. Network access is required.
+![AgentFlow workspace](docs/images/workspace.png)
 
-The report links to recent commits, open issues, pull requests and issues labeled `good first issue`. It includes a README excerpt, root directories and language shares by byte count. It samples the first page, displays up to five entries per activity section and marks failed sections separately. GitHub counts open PRs in its open issue total. The command sends the repository name to GitHub and makes eight anonymous read-only requests per successful full snapshot. Shared IP rate limits apply.
+图中是 AgentFlow 自身的[仓库分析报告](docs/showcase/report.md)。样本来自提交 `3bb413e`，覆盖 14 个文件。结构与证据两个角色读取同一份采样结果。Mock 只演示调度，源码位置由静态解析器生成。
 
-For external MCP clients, run `python -m agentflow.mcp.servers.github_server` from `backend/` with the project environment activated. Call `github_repository_report` with `{"repository":"owner/repo"}`. The built-in chat tool `github_repository` needs no additional MCP setup. Treat repository content as untrusted input.
+| 能力 | 实现与边界 |
+|---|---|
+| [评测](evals/README.md) | 150 道测试任务、5 道开发任务、4 种策略。按配置指纹恢复，导出 JSON、CSV、Markdown 和 SVG。 |
+| [自适应路由](backend/agentflow/engine/routing.py) | 根据显式命令、目标、依赖和预算选择直接工具、单智能体、多智能体或澄清。 |
+| [GitHub](backend/agentflow/github/) | 公开仓库只读采样。Python AST 与 JS/TS 词法分析。导出 HTML 或 Markdown，按提交复用索引。 |
+| [RAG](backend/agentflow/rag/) | 按标题、函数与行分块，融合 BM25 与本地 LSA。支持 PDF、DOCX、Markdown、TXT、CSV、JSON 和源码。 |
+| [核验](backend/agentflow/engine/verification.py) | 检查格式、数值、工具状态、文件与引用行号。修正路径和 JSON 围栏，限制只读重试。 |
+| [运行监控](backend/agentflow/observability/) | 保留 30 天脱敏记录，按模型、任务、角色、状态与策略过滤。显示耗时、用量和估算成本。 |
 
-## Architecture Overview
+## 快速开始
 
-<p align="center">
-  <img src="docs/architecture.png" alt="AgentFlow System Architecture" width="100%" />
-</p>
-
-> Architecture diagram source: [`docs/generate_architecture.py`](docs/generate_architecture.py) (reproducible via Python + Matplotlib).
-
----
-
-## Core Architectural Highlights
-
-1. **Decoupled Three-Tier Architecture & Real-Time SSE Observability**
-   - Strictly separates the **FastAPI Gateway** (HTTP/SSE control plane) from the **LangGraph Execution Engine** (compute plane) via an abstract `EventBus` (`InMemoryEventBus` for embedded mode, `RedisEventBus` for distributed mode).
-   - Streams 13 canonical `AgentEvent` types (`run_started`, `token`, `thinking`, `plan_update`, `tool_start`, `tool_end`, `subagent_update`, `middleware_event`, `clarification_required`, `artifact_created`, `memory_updated`, `done`, `error`) with SSE keepalive pings and Nginx unbuffered proxy configuration.
-
-2. **Lead-Subagent Hierarchical Parallel Orchestration**
-   - The Lead Agent decomposes multi-step goals into tracked plans (`update_plan`) and concurrently dispatches specialized subagents (`researcher`, `analyst`, `general`) through a bounded `ThreadPoolExecutor` with configurable concurrency limits, per-subagent timeouts, and step budgets.
-   - Each subagent runs in an isolated context and reports live status cards (`pending` → `running` → `completed` / `failed` / `timed_out`) directly to the UI.
-
-3. **Composable 7-Stage Pluggable Middleware Pipeline**
-   - **DanglingToolCallFix**: Automatically repairs orphaned tool calls after interrupted or aborted runs so message history remains valid for every LLM provider.
-   - **MemoryInjection**: Injects relevant long-term user profiles, preferences, and facts before execution and triggers debounced asynchronous memory extraction after runs complete.
-   - **SkillInjection**: Injects the compact progressive-disclosure skills catalog into the system prompt so full workflows are loaded only on demand.
-   - **TaskPlanning**: Tracks dynamic plan step states (`update_plan`) and streams live plan progress to the frontend execution panel.
-   - **ContextCompression**: Token-budget-aware history summarization (`tiktoken`) preserving recent turns while compacting older messages.
-   - **LoopDetection**: Sliding-window tool invocation fingerprinting that warns on repeated calls and trips a circuit breaker before infinite loops waste tokens.
-   - **Clarification**: Native LangGraph `interrupt()` pauses graph execution on ambiguous requests and resumes seamlessly from the exact checkpoint via `POST /api/threads/{thread_id}/resume`.
-
-4. **Isolated Execution Sandbox & Secure Artifact Pipeline**
-   - Unified `SandboxProvider` supporting zero-dependency `LocalSandbox` and containerized `DockerSandbox` (CPU quota, memory cap, network isolation, idle TTL cleanup).
-   - Strict `VirtualPathMapper` isolates every thread into `/mnt/uploads`, `/mnt/workspace`, and `/mnt/outputs`, blocking `..` traversal, symlink escapes, NUL bytes, drive prefixes, and Windows reserved device names.
-   - Gateway downloads enforce `X-Content-Type-Options: nosniff` and safe `Content-Disposition` (`inline` for safe previews like `.md/.json/.png`, forced `attachment` for active formats like `.html/.svg/.js` to prevent stored XSS).
-
-5. **Dual-Mode Persistence & Durable Checkpointing**
-   - **Embedded Local Mode**: SQLite with WAL mode and `busy_timeout` for LangGraph `AsyncSqliteSaver`, `ThreadStore`, and `MemoryStore`.
-   - **Distributed Production Mode**: PostgreSQL (`AsyncPostgresSaver` + `psycopg_pool`) paired with Redis Streams and read-through memory caching.
-
-6. **Dynamic MCP Tool Bridge & Progressive-Disclosure Skills**
-   - **MCP Manager**: Connects to external or built-in MCP servers over `stdio`, `sse`, or `streamable_http` in dedicated per-server async tasks, automatically converting MCP JSON Schemas into LangChain `StructuredTool`s with hot-reload support.
-   - **Skills Registry**: Scans `*/SKILL.md` (YAML frontmatter + Markdown instructions), injecting only compact metadata into the system prompt and loading full domain playbooks on demand via `load_skill(skill_name)`.
-
----
-
-## Tech Stack
-
-| Layer | Technologies |
-| --- | --- |
-| **Agent Orchestration** | LangGraph, LangChain Core, `langchain-openai`, `tiktoken` |
-| **Backend Gateway** | FastAPI, Uvicorn, `sse-starlette`, Pydantic v2, `httpx` |
-| **Frontend Workspace** | React 18, TypeScript, Vite, Tailwind CSS, `react-markdown`, `lucide-react` |
-| **Event Bus & Cache** | In-Memory Async Bus (local), Redis 7 Streams & Cache (distributed) |
-| **Persistence** | SQLite (`aiosqlite`, WAL), PostgreSQL 16 (`psycopg`, `psycopg_pool`) |
-| **Sandbox & Extensions** | Local Subprocess Sandbox, Docker SDK Sandbox, MCP Python SDK, YAML Skills |
-| **DevOps & Quality** | Docker Compose, Nginx, Pytest (`pytest-asyncio`), Ruff, GitHub Actions |
-
----
-
-## Quick Start
-
-### Option A: Zero-Dependency Local Demo Mode (Recommended First Run)
-
-Run the full platform locally in under 60 seconds — **no API keys, no Docker, no Redis, and no PostgreSQL required**.
-
-#### 1. Start the Backend (Embedded Gateway + Engine)
+完整克隆仓库，使用 Python 3.11+、Node.js 22 和 Git。在仓库根目录执行。
 
 ```bash
-cd backend
 python -m venv .venv
-
-# Windows (PowerShell)
-.\.venv\Scripts\Activate.ps1
-# macOS / Linux
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+# Linux / macOS
 # source .venv/bin/activate
-
-pip install -e ".[dev]"
-agentflow-gateway --host 127.0.0.1 --port 8000
+python -m pip install -e "./backend[dev]"
+npm ci --prefix frontend
+python demo.py --offline
 ```
 
-#### 2. Start the Frontend Dev Server
+打开 [本地工作区](http://127.0.0.1:5173)。依赖安装后可离线体验以下流程。
+
+1. 点击 **Deep analysis**，按 Enter。离线模式只对 `yemuxi/AgentFlow` 使用固定版本。用 `python demo.py` 启动联网模式，再试 `/github pallets/flask` 或 `/deep pallets/flask`。
+2. 打开 **Knowledge base**，选仓库或创建集合并上传文件。搜索 `EngineRuntime`，点击 **Preview** 查看证据，或 **Ask in chat** 发送 `/kb <base_id> <query>`。
+3. 试试 `/calc (58+22)/4`、`/ls` 或“并行调研并生成报告”。进入 **Run monitor** 选择一条记录，展开工具节点并导出 CSV。
+
+<details><summary>查看知识库和运行监控截图</summary>
+
+![Knowledge](docs/images/knowledge.png)
+![Trace viewer](docs/images/monitor.png)
+
+</details>
+
+## 实测结果
+
+![MOCK benchmark](evals/reports/mock/comparison.svg)
+
+2026-12-26 UTC，Windows，Python 3.11.5，`agentflow-demo-v1`。同一批 150 道任务分别执行一次。任务通过要求答案、指定工具及适用的协作或引用条件同时满足。
+
+| 策略 | 通过 | 工具集合完全匹配 | 平均毫秒 | P95 ms | 平均工具调用 |
+|---|---:|---:|---:|---:|---:|
+| single | 56/150 | 42.7% | 70.3 | 134.9 | 1.27 |
+| fixed | 62/150 | 22.7% | 92.9 | 162.2 | 2.62 |
+| adaptive | 62/150 | 42.7% | 79.1 | 174.8 | 1.67 |
+| verified | 70/150 | 42.7% | 79.1 | 172.1 | 1.71 |
+
+自适应与固定协作通过数相同，平均工具调用更少，P95 更高。纠错修复 8 项，没有新增失败。单智能体无法满足强制双人协作要求。前三组仅按答案评分均为 41.3%。Mock 的 12 道自然语言源码引用题全部失败。Token 与成本未知，真实模型效果待测。
+
+[独立检索评测](evals/retrieval/results.json)使用 269 个代码与文档块、20 个标注查询。Recall@5 依次为 BM25 85%、LSA 85%、RRF 90%、加覆盖率重排 85%。差异只有 1 道题，默认关闭重排。
+
+## 架构与部署
+
+```mermaid
+flowchart LR
+  UI[React + SSE] <--> API[FastAPI]
+  API <--> Bus[Memory / Redis]
+  Bus <--> R[EngineRuntime]
+  R --> P[Prepare] --> D{Router}
+  D --> L[Lead / direct command]
+  L <--> T[Tools + middleware]
+  T --> W[SubagentManager]
+  T --> K[GitHub + RAG]
+  L --> V{Verifier}
+  V -->|read-only retry| T
+  V --> F[Finalize]
+  R --> S[Checkpoints + traces]
+```
+
+前端位于 `frontend/src`，引擎、网关与工具位于 `backend/agentflow`。演示启动器固定使用 Mock。常规服务使用[配置示例](backend/config.example.yaml)与环境变量，支持 OpenAI 兼容接口、MCP、Skills、长期记忆及断点续跑。用 `docker compose up --build` 启动完整开发栈。详见[架构说明](docs/architecture.md)与[分布式验证](docs/distributed.md)。
+
+## 测试与复现
 
 ```bash
-cd frontend
-npm install
-npm run dev
+python -m ruff check backend/agentflow backend/tests
+python -m pytest backend/tests evals -q
+npm run build --prefix frontend
+python -m evals --smoke
+python -m evals --export evals/reports/mock
+python -m evals.retrieval.benchmark
+python scripts/showcase.py
+python scripts/validate.py
 ```
 
-Open **http://localhost:5173** in your browser. The default `mock` profile is pre-configured and ready to demonstrate multi-agent planning, parallel subagents, sandbox report artifacts, Human-in-the-Loop clarification, and loop detection!
+详见[评测协议](evals/README.md)。检索只覆盖采样文件，JS/TS 调用关系是静态推断。匿名请求受 GitHub 限流。核验无法保证开放问题的事实正确性。用户标识只用于数据分区，部署前需加入认证和隔离。下一步将扩大跨仓库标注集、验证真实模型成本并支持更完整的语法解析。
 
----
-
-### Option B: Distributed Production Mode (Docker Compose)
-
-Launches **Nginx**, **FastAPI Gateway**, **Standalone Engine Worker**, **Redis 7**, and **PostgreSQL 16** with shared workspace volumes:
-
-```bash
-# Optional: export a real model profile and API key before starting
-# export AGENTFLOW_DEFAULT_MODEL_PROFILE=deepseek
-# export DEEPSEEK_API_KEY=sk-...
-
-docker compose up --build -d
-```
-
-Open **http://localhost** (or `http://localhost:${AGENTFLOW_HTTP_PORT}`).
-
-To enable containerized Docker Sandbox mode (`AGENTFLOW_SANDBOX_MODE=docker`), build the sandbox image and launch with the optional `docker-compose.sandbox.yml` override (which mounts `/var/run/docker.sock` and a shared host workspace bind-mount for the gateway, engine, and sandbox containers):
-
-```bash
-docker compose --profile sandbox build sandbox-builder
-AGENTFLOW_SANDBOX_MODE=docker docker compose -f docker-compose.yml -f docker-compose.sandbox.yml up --build -d
-```
-
----
-
-## Real LLM Configuration
-
-Copy `backend/config.example.yaml` to `backend/config.yaml` (or configure via environment variables). AgentFlow supports any OpenAI-compatible API plus local Ollama models and per-role model routing (`lead`, `subagent`, `summarizer`, `memory`):
-
-| Profile | Provider / Endpoint | Environment Variable | Default Model |
-| --- | --- | --- | --- |
-| `mock` | Built-in deterministic demo LLM | *(none required)* | `agentflow-demo-v1` |
-| `deepseek` | `https://api.deepseek.com/v1` | `DEEPSEEK_API_KEY` | `deepseek-chat` |
-| `qwen` | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `DASHSCOPE_API_KEY` | `qwen-plus` |
-| `openai` | `https://api.openai.com/v1` | `OPENAI_API_KEY` | `gpt-4o-mini` |
-| `ollama` | `http://localhost:11434/v1` | `OLLAMA_API_KEY` (optional) | `qwen2.5:14b` |
-
-Example switching to DeepSeek via environment variables:
-
-```bash
-export AGENTFLOW_DEFAULT_MODEL_PROFILE=deepseek
-export DEEPSEEK_API_KEY="sk-your-deepseek-key"
-agentflow-gateway --host 127.0.0.1 --port 8000
-```
-
-You can also override runtime topology with `AGENTFLOW_MODE` (`embedded` | `distributed`), `AGENTFLOW_SANDBOX_MODE` (`local` | `docker`), `AGENTFLOW_CHECKPOINTER_BACKEND` (`sqlite` | `postgres`), `AGENTFLOW_REDIS_ENABLED`, and `AGENTFLOW_CORS_ORIGINS`.
-
----
-
-## Interactive Demo Prompts (`mock` Profile)
-
-Try these built-in scenarios directly in the UI without any external API keys:
-
-- **Multi-Agent Research & Artifact Generation**: `"Research and analyze AgentFlow multi-agent architecture and generate a report"` → triggers `update_plan` → `load_skill(deep-research)` → parallel `researcher` & `analyst` subagents → saves `/mnt/outputs/research_report.md` for live preview & download.
-- **Human-in-the-Loop Clarification & Checkpoint Resume**: `"Help me clarify and design an architecture plan"` → triggers LangGraph `interrupt()` → renders an interactive clarification card → resumes seamlessly after you pick an option.
-- **Loop Detection Circuit Breaker**: `"trigger_loop test"` → triggers `LoopDetectionMiddleware` sliding-window warning and circuit breaker recovery.
-
----
-
-## API Overview
-
-| Method & Path | Description |
-| --- | --- |
-| `GET /api/health` | Runtime health, mode, sandbox mode, checkpointer, default model profile |
-| `GET /api/models` | Configured LLM profiles and credential/endpoint availability |
-| `GET / POST /api/threads` | List or create conversation threads |
-| `GET / DELETE /api/threads/{id}` | Fetch thread snapshot (messages, plan, clarification, recent events) or delete thread + sandbox |
-| `POST /api/threads/{id}/runs` | Submit a new user turn to the Execution Engine (`202 Accepted`) |
-| `POST /api/threads/{id}/resume` | Resume a paused Human-in-the-Loop clarification thread (`202 Accepted`) |
-| `POST /api/threads/{id}/cancel` | Cancel an active run |
-| `GET /api/threads/{id}/stream?replay=false` | Real-time SSE stream of `AgentEvent` messages (`ping=15s`) |
-| `GET /api/threads/{id}/checkpoints` | Inspect persisted LangGraph checkpoint history |
-| `GET /api/threads/{id}/artifacts` | List files in `/mnt/uploads`, `/mnt/outputs`, and `/mnt/workspace` |
-| `POST /api/threads/{id}/uploads` | Secure multipart upload into `/mnt/uploads` (20 MiB limit, traversal-checked) |
-| `GET /api/threads/{id}/artifacts/content?path=...` | Preview/download sandbox artifacts with XSS-safe `Content-Disposition` |
-| `GET / POST /api/memories`, `DELETE /api/memories/{memory_id}` | Manage cross-thread long-term user memories |
-| `GET /api/skills`, `POST /api/skills/{name}/toggle`, `POST /api/skills/reload` | Inspect, toggle, and hot-reload progressive-disclosure skills |
-| `GET /api/mcp/servers`, `POST /api/mcp/reload` | Inspect connected MCP servers & tools, or hot-reload `mcp_config.json` |
-
----
-
-## Running Tests & Linting
-
-```bash
-# Backend unit & end-to-end Gateway/SSE integration tests (zero API keys required)
-cd backend
-pytest -v
-ruff check agentflow tests
-
-# Frontend TypeScript typecheck & production build
-cd ../frontend
-npm run typecheck
-npm run build
-```
-
----
-
-## License
-
-This project is licensed under the **MIT License**.
+[MIT](LICENSE)

@@ -29,6 +29,7 @@ interface SidebarProps {
   onSelectThread: (threadId: string) => void;
   onNewSession: () => void;
   onDeleteThread: (threadId: string) => void;
+  onView: (view:"knowledge"|"monitor")=>void;
   onOpenDrawer: (tab: PlatformDrawerTab) => void;
 }
 
@@ -91,6 +92,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onSelectThread,
   onNewSession,
   onDeleteThread,
+  onView,
   onOpenDrawer,
 }) => {
   return (
@@ -115,7 +117,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
       </div>
 
-      {/* New Session Button */}
+      <nav className="flex flex-col gap-1 px-3 pt-3 text-sm text-slate-300">
+        <button className="flex items-center gap-3 rounded-lg p-2 hover:bg-slate-800" onClick={()=>onView("knowledge")}><Database size={16}/>Knowledge base</button>
+        <button className="flex items-center gap-3 rounded-lg p-2 hover:bg-slate-800" onClick={()=>onView("monitor")}><Activity size={16}/>Run monitor</button>
+      </nav>
       <div className="p-3">
         <button
           type="button"

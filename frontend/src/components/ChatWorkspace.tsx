@@ -263,12 +263,12 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
     <main className="flex h-full min-w-0 flex-1 flex-col bg-slate-950">
       {/* Top Bar */}
       <header className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-800/90 bg-slate-900/75 px-4 py-2.5 backdrop-blur">
-        <div className="flex min-w-0 items-center gap-2.5">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
           {onToggleLeftSidebar && (
             <button
               type="button"
               onClick={onToggleLeftSidebar}
-              className="rounded-lg border border-slate-800 p-1.5 text-slate-400 hover:bg-slate-800 hover:text-slate-100 lg:hidden"
+              className="shrink-0 rounded-lg border border-slate-800 p-1.5 text-slate-400 hover:bg-slate-800 hover:text-slate-100 lg:hidden"
               title="Toggle sessions sidebar"
             >
               <PanelLeft className="h-4 w-4" />
@@ -279,7 +279,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
               {threadTitle || "New AgentFlow Session"}
             </h1>
             <div className="flex items-center gap-2 text-[11px] text-slate-400">
-              <span className="inline-flex items-center gap-1">
+              <span className="inline-flex min-w-0 items-center gap-1 truncate">
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
                     isRunning
@@ -292,7 +292,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
                 {isRunning
                   ? "Executing graph..."
                   : streamConnected
-                    ? "SSE stream connected"
+                    ? "Connected"
                     : "Ready"}
               </span>
             </div>
@@ -302,7 +302,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
         {/* Model Profile Selector + Right Inspector Toggle */}
         <div className="flex shrink-0 items-center gap-2">
           <div className="flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-950/90 px-2.5 py-1.5">
-            <Cpu className="h-3.5 w-3.5 text-indigo-400" />
+            <Cpu className="hidden h-3.5 w-3.5 text-indigo-400 sm:block" />
             <label htmlFor="model-profile-select" className="sr-only">
               Model Profile
             </label>
@@ -311,7 +311,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
               value={selectedModel}
               onChange={(e) => onSelectModel(e.target.value)}
               disabled={isRunning}
-              className="bg-transparent pr-1 font-mono text-xs font-medium text-slate-200 focus:outline-none disabled:opacity-60"
+              className="w-20 min-w-0 truncate bg-transparent pr-1 sm:w-44 2xl:w-56 font-mono text-xs font-medium text-slate-200 focus:outline-none disabled:opacity-60"
             >
               {(models.length > 0
                 ? models
@@ -561,7 +561,13 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
               });
             }}
           >
-            Analyze GitHub repository
+            GitHub snapshot
+          </button>
+          <button type="button" className="ml-2 mb-2 rounded-md border border-indigo-400/40 bg-indigo-500/10 px-2 py-1 text-xs text-indigo-200 hover:border-indigo-400" disabled={composerBlocked} onClick={()=>{
+            setInput("/deep " + (input.trim().replace(/^\/(github|deep)\s+/, "") || "yemuxi/AgentFlow"));
+            requestAnimationFrame(()=>textareaRef.current?.focus())
+          }}>
+            Deep analysis
           </button>
           <div className="flex items-end gap-2 rounded-xl border border-slate-700/90 bg-slate-950/90 p-2 focus-within:border-indigo-500/60 focus-within:ring-1 focus-within:ring-indigo-500/30">
             <input
@@ -594,7 +600,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
               placeholder={
                 pendingClarification
                   ? "Execution paused — answer the clarification card above to resume..."
-                  : "Describe a multi-step research, coding, or architecture task... (Enter to send, Shift+Enter for newline)"
+                  : "Ask AgentFlow"
               }
               className="max-h-44 min-h-[36px] flex-1 resize-none bg-transparent py-1.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             />

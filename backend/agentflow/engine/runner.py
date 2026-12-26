@@ -46,12 +46,16 @@ from agentflow.engine.subagents import (
     filter_tools_for_profile,
 )
 from agentflow.events import AgentEvent, EngineCommand, EngineCommandType, EventType
+from agentflow.github import build_deep_tool
 from agentflow.mcp.manager import MCPManager
 from agentflow.memory.extractor import AsyncMemoryExtractor
 from agentflow.models.factory import create_chat_model
+from agentflow.observability import Trace
+from agentflow.observability.store import TraceStore
 from agentflow.persistence.checkpointer import CheckpointerManager
 from agentflow.persistence.memory_store import MemoryItem, MemoryStore
 from agentflow.persistence.thread_store import ThreadStore
+from agentflow.rag import build_search_tool
 from agentflow.sandbox.base import SandboxProvider
 from agentflow.sandbox.factory import create_sandbox
 from agentflow.sandbox.tools import build_sandbox_tools
@@ -186,6 +190,7 @@ class EngineRuntime:
         skills_registry: SkillsRegistry | None = None,
     ) -> None:
         self.settings = settings
+        self.traces = TraceStore(settings.persistence)
         self.bus: EventBus | None = bus
         self.checkpointer_manager = checkpointer_manager or CheckpointerManager(settings)
         self.thread_store = thread_store or ThreadStore(settings)
@@ -611,10 +616,12 @@ class EngineRuntime:
             on_skill_loaded=_on_skill_loaded
         )
         mcp_tools = self.mcp_manager.get_tools()
+        knowledge = build_search_tool(self.settings, cmd.user_id)
 
         subagent_candidate_tools: list[BaseTool] = [
             *sandbox_tools,
             *search_tools,
+            knowledge,
             *mcp_tools,
         ]
 
@@ -634,7 +641,9 @@ class EngineRuntime:
         return [
             *sandbox_tools,
             *search_tools,
+            knowledge,
             github_repository,
+            build_deep_tool(self.settings, cmd.user_id),
             planning_tool,
             clarification_tool,
             load_skill_tool,
@@ -668,16 +677,18 @@ class EngineRuntime:
     ) -> None:
         assert self.bus is not None
 
+        profile = cmd.model_profile or self.settings.models.role_routing.lead or self.settings.models.default_profile
+        selected = self.settings.models.profiles.get(profile)
+        policy = getattr(self.settings, "execution", None)
+        trace = Trace(cmd, selected.model if selected else profile, getattr(policy, "strategy", "default"))
+
         async def _emit(event_type: EventType, data: dict[str, Any]) -> None:
             assert self.bus is not None
-            await self.bus.publish_event(
-                AgentEvent(
-                    thread_id=cmd.thread_id,
-                    run_id=cmd.run_id,
-                    type=event_type,
-                    data=data,
-                )
-            )
+            event = AgentEvent(thread_id=cmd.thread_id, run_id=cmd.run_id, type=event_type, data=data)
+            trace.observe(event)
+            if event_type == EventType.DONE:
+                await self.traces.save(trace)
+            await self.bus.publish_event(event)
 
         await self.thread_store.get_or_create_thread(cmd.thread_id, user_id=cmd.user_id)
         await self.thread_store.update_thread(cmd.thread_id, status="running")
@@ -693,6 +704,8 @@ class EngineRuntime:
         config: dict[str, Any] = {"configurable": {"thread_id": cmd.thread_id}}
         effective_profile = await self._resolve_effective_model_profile(cmd, config)
 
+        if effective_profile in self.settings.models.profiles:
+            trace.data["model"] = self.settings.models.profiles[effective_profile].model
         ctx = MiddlewareContext(
             thread_id=cmd.thread_id,
             user_id=cmd.user_id,
@@ -740,13 +753,14 @@ class EngineRuntime:
                     "pending_clarification": None,
                 }
 
-            async for _update in graph.astream(
-                graph_input,
-                config=config,
-                stream_mode="updates",
-            ):
-                if cancel_event.is_set():
-                    raise asyncio.CancelledError("Run cancelled")
+            async with asyncio.timeout(getattr(policy, "max_seconds", 180)):
+                async for _update in graph.astream(
+                    graph_input,
+                    config=config,
+                    stream_mode="updates",
+                ):
+                    if cancel_event.is_set():
+                        raise asyncio.CancelledError("Run cancelled")
 
             # Inspect persisted state snapshot after stream finishes to detect interrupts cleanly
             state_snapshot = await graph.aget_state(config)
@@ -778,13 +792,21 @@ class EngineRuntime:
                 )
                 await _emit(
                     EventType.DONE,
-                    {"run_id": cmd.run_id, "status": "completed"},
+                    {"run_id": cmd.run_id, "status": (
+                        "partial" if (values.get("verification") or {}).get("passed") is False else "completed"
+                    )},
                 )
 
         except asyncio.CancelledError:
             self.subagent_manager.cancel_thread(cmd.thread_id)
+            trace.observe(AgentEvent(thread_id=cmd.thread_id, run_id=cmd.run_id,
+                                     type=EventType.DONE, data={"status": "cancelled"}))
+            await self.traces.save(trace)
             await self._emit_cancelled(cmd)
         except Exception as exc:
+            if isinstance(exc, TimeoutError):
+                cancel_event.set()
+                self.subagent_manager.cancel_thread(cmd.thread_id)
             logger.exception(
                 "Run '%s' on thread '%s' failed with unexpected error",
                 cmd.run_id,
@@ -794,7 +816,7 @@ class EngineRuntime:
                 await self.thread_store.update_thread(cmd.thread_id, status="error")
                 await _emit(
                     EventType.ERROR,
-                    {"run_id": cmd.run_id, "error": str(exc)},
+                    {"run_id": cmd.run_id, "error": str(exc) or type(exc).__name__, "failure_type": type(exc).__name__},
                 )
                 await _emit(
                     EventType.DONE,
