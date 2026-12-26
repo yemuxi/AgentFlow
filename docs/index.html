@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Replay a multi-agent repository analysis, trace evidence to code, and compare offline benchmarks."
+    />
+    <title>AgentFlow · 多智能体协作实验室</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./showcase/style.css" />
+    <script defer src="./showcase/data.js"></script>
+    <script defer src="./showcase/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="#demo">
+          <svg
+            width="34"
+            height="34"
+            viewBox="0 0 34 34"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="34" height="34" rx="9" fill="#123a33" />
+            <path
+              d="M7 17h5c5 0 3-8 9-8h5M7 17h5c5 0 3 8 9 8h5"
+              stroke="#b7f59c"
+              stroke-width="2.8"
+            />
+            <circle cx="8" cy="17" r="3" fill="white" />
+            <circle cx="25" cy="9" r="3" fill="white" />
+            <circle cx="25" cy="25" r="3" fill="white" />
+          </svg>
+          AgentFlow</a
+        >
+        <nav id="nav"></nav>
+        <button id="lang">English</button
+        ><a class="git" href="https://github.com/yemuxi/AgentFlow">GitHub ↗</a>
+      </div>
+    </header>
+    <main>
+      <section id="demo" class="wrap split">
+        <div id="intro"></div>
+        <div class="console">
+          <div class="row">
+            <span class="live">OFFLINE REPLAY</span><span id="mode"></span>
+          </div>
+          <div id="flow"></div>
+          <div id="detail" aria-live="polite"></div>
+          <div class="controls">
+            <button id="play"></button><button id="step"></button
+            ><button id="reset"></button>
+            <select id="speed" aria-label="Playback speed">
+              <option>0.5×</option>
+              <option selected>1×</option>
+              <option>2×</option>
+              <option>4×</option>
+            </select>
+          </div>
+        </div>
+      </section>
+      <div class="band"><section class="wrap" id="repo"></section></div>
+      <section class="wrap" id="search"></section>
+      <div class="band"><section class="wrap" id="metrics"></section></div>
+      <section class="wrap" id="architecture"></section>
+    </main>
+    <footer>
+      <div class="wrap row">
+        <b>AgentFlow · MIT</b><a href="#demo">↑ AgentFlow</a>
+      </div>
+    </footer>
+  </body>
+</html>

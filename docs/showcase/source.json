@@ -1,0 +1,65 @@
+{
+  "files": [
+    [
+      "README.md",
+      "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/README.md#L1-L1"
+    ],
+    [
+      "docker-compose.yml",
+      "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/docker-compose.yml#L1-L1"
+    ],
+    [
+      "backend/pyproject.toml",
+      "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/pyproject.toml#L1-L1"
+    ],
+    [
+      "frontend/package.json",
+      "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/package.json#L1-L1"
+    ],
+    [
+      "frontend/src/main.tsx",
+      "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/main.tsx#L1-L1"
+    ],
+    [
+      "frontend/src/App.tsx",
+      "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/App.tsx#L1-L1"
+    ],
+    [
+      "backend/agentflow/gateway/app.py",
+      "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/gateway/app.py#L1-L1"
+    ],
+    [
+      "backend/agentflow/cli.py",
+      "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/cli.py#L1-L1"
+    ],
+    [
+      "backend/agentflow/engine/runner.py",
+      "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/runner.py#L1-L1"
+    ],
+    [
+      "backend/agentflow/engine/graph.py",
+      "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L1-L1"
+    ],
+    [
+      "backend/agentflow/mcp/manager.py",
+      "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/mcp/manager.py#L1-L1"
+    ],
+    [
+      "backend/agentflow/engine/subagents/manager.py",
+      "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/subagents/manager.py#L1-L1"
+    ],
+    [
+      "frontend/src/api/client.ts",
+      "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/frontend/src/api/client.ts#L1-L1"
+    ],
+    [
+      "backend/agentflow/__init__.py",
+      "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/__init__.py#L1-L1"
+    ]
+  ],
+  "stack": "Python 74.2% · TypeScript 25.1% · CSS 0.5% · JavaScript 0.1% · HTML 0.1%",
+  "map": "Static directory → module map\n\nfrontend/src → main.tsx, App.tsx\nbackend/agentflow/gateway → app.py\nbackend/agentflow → cli.py, __init__.py\nbackend/agentflow/engine → runner.py, graph.py\nbackend/agentflow/mcp → manager.py\nbackend/agentflow/engine/subagents → manager.py\nfrontend/src/api → client.ts",
+  "deps": "frontend/src/main.tsx → react, react-dom/client, ./App, ./index.css\nfrontend/src/App.tsx → react, ./api/client, ./components/ChatWorkspace, ./components/ExecutionPanel, ./components/PlatformDrawer, ./components/Sidebar, ./hooks/use\nbackend/agentflow/gateway/app.py → __future__, logging, os, collections.abc, contextlib, fastapi, fastapi.middleware.cors, agentflow.config.settings, agentflow.engine.runner, \nbackend/agentflow/cli.py → __future__, argparse, asyncio, logging, os, sys, uvicorn, agentflow.config.settings, agentflow.engine.runner\nbackend/agentflow/engine/runner.py → __future__, asyncio, logging, signal, threading, weakref, collections, collections.abc, dataclasses, typing, uuid, langchain_core.messages, \nbackend/agentflow/engine/graph.py → __future__, asyncio, logging, threading, collections.abc, typing, uuid, langchain_core.language_models.chat_models, langchain_core.messages,\nbackend/agentflow/mcp/manager.py → __future__, asyncio, inspect, json, keyword, logging, os, re, sys, concurrent.futures, contextlib, dataclasses, pathlib, typing, httpx, lang\nbackend/agentflow/engine/subagents/manager.py → __future__, asyncio, logging, threading, time, collections, collections.abc, concurrent.futures, dataclasses, datetime, enum, typing, uuid, \nfrontend/src/api/client.ts → ../types",
+  "code": "def _github_command(history: list[BaseMessage]) -> AIMessage | None:\n    \"\"\"Route explicit repository commands identically for every model profile.\"\"\"\n    if not history:\n        return None\n    last = history[-1]\n    if isinstance(last, HumanMessage):\n        parts = str(last.content).strip().split(maxsplit=1)\n        if parts and parts[0].lower() == \"/github\":\n            return AIMessage(content=\"\", tool_calls=[{\n                \"name\": \"github_repository\",\n                \"args\": {\"repository\": parts[1] if len(parts) > 1 else \"\"},\n                \"id\": \"github_command_\" + uuid4().hex,\n            }])",
+  "source": "https://github.com/yemuxi/AgentFlow/blob/3bb413eca7acf971216fdf82bea9044321f0f9fd/backend/agentflow/engine/graph.py#L117-L129"
+}
