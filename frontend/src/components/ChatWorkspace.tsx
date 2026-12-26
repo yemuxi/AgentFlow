@@ -548,6 +548,21 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
             </div>
           )}
 
+          <button
+            type="button"
+            className="mb-2 rounded-md border border-slate-700 px-2 py-1 text-xs text-slate-300 hover:border-indigo-400 disabled:opacity-50"
+            disabled={composerBlocked || input.startsWith("/github ")}
+            onClick={() => {
+              setInput("/github " + (input.trim() || "yemuxi/AgentFlow"));
+              requestAnimationFrame(() => {
+                const field = textareaRef.current;
+                field?.focus();
+                if (field && !input.trim()) field.setSelectionRange(8, field.value.length);
+              });
+            }}
+          >
+            Analyze GitHub repository
+          </button>
           <div className="flex items-end gap-2 rounded-xl border border-slate-700/90 bg-slate-950/90 p-2 focus-within:border-indigo-500/60 focus-within:ring-1 focus-within:ring-indigo-500/30">
             <input
               ref={fileInputRef}

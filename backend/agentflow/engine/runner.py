@@ -57,6 +57,7 @@ from agentflow.sandbox.factory import create_sandbox
 from agentflow.sandbox.tools import build_sandbox_tools
 from agentflow.skills.registry import SkillMetadata, SkillsRegistry
 from agentflow.tools.clarification import build_clarification_tool
+from agentflow.tools.github import github_repository
 from agentflow.tools.planning import build_planning_tool
 from agentflow.tools.search import build_search_tools
 
@@ -633,6 +634,7 @@ class EngineRuntime:
         return [
             *sandbox_tools,
             *search_tools,
+            github_repository,
             planning_tool,
             clarification_tool,
             load_skill_tool,

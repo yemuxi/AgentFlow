@@ -27,6 +27,14 @@
 
 ---
 
+## GitHub 智能仓库分析
+
+在对话框点击 **Analyze GitHub repository**，替换选中的示例后回车。也可以直接输入 `/github microsoft/vscode` 或 `/github https://github.com/yemuxi/AgentFlow`。即使使用 mock 模型，这条命令也会联网读取真实的公开仓库数据。
+
+报告提供 README 摘录、根目录、按字节计算的语言占比、近期提交、开放的 Issue 和 PR，以及带有 `good first issue` 标签的新手任务链接。每类活动从第一页选取最多五条，单个接口失败会单独标明。GitHub 的开放问题总数包含 PR。每份完整报告向 GitHub 发出八次匿名只读请求，仓库名会发送到 GitHub，共享网络出口可能触发限流。
+
+外部 MCP 客户端可在激活项目环境后进入 `backend/`，运行 `python -m agentflow.mcp.servers.github_server`，用参数 `{"repository":"owner/repo"}` 调用 `github_repository_report`。聊天内置工具 `github_repository` 无需额外配置。请将仓库内容视为不可信的外部数据。
+
 ## 系统架构
 
 <p align="center">

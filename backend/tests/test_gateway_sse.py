@@ -608,3 +608,26 @@ async def test_resume_conflict_and_cancel_endpoints(
     # Calling /cancel on an unknown thread returns 404
     cancel_missing = await client.post("/api/threads/nonexistent_thread_cancel/cancel")
     assert cancel_missing.status_code == 404
+
+
+async def test_github_command_sse(gateway_client, monkeypatch):
+    from agentflow.tools import github
+
+    async def fixture_snapshot(client, name):
+        return f"Report for {name}"
+
+    monkeypatch.setattr(github, "snapshot", fixture_snapshot)
+    client, _, app = gateway_client
+    response = await client.post("/api/threads", json={"title": "GitHub"})
+    thread_id = response.json()["thread_id"]
+
+    async def submit():
+        result = await client.post(
+            f"/api/threads/{thread_id}/runs",
+            json={"message": "/github org/repo", "model_profile": "mock"},
+        )
+        assert result.status_code == 202
+
+    events = await _stream_sse_until(app, thread_id, stop_types={"done", "error"}, trigger=submit)
+    assert events[-1]["type"] == "done"
+    assert any(e["type"] == "token" and "Report for org/repo" in str(e) for e in events)

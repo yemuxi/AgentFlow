@@ -24,6 +24,14 @@
 
 ---
 
+## GitHub Repository Intelligence
+
+Click **Analyze GitHub repository** in chat, replace the selected example and press Enter. Try `/github microsoft/vscode` or `/github https://github.com/yemuxi/AgentFlow`. Even the mock profile runs this command against the live public GitHub REST API. Network access is required.
+
+The report links to recent commits, open issues, pull requests and issues labeled `good first issue`. It includes a README excerpt, root directories and language shares by byte count. It samples the first page, displays up to five entries per activity section and marks failed sections separately. GitHub counts open PRs in its open issue total. The command sends the repository name to GitHub and makes eight anonymous read-only requests per successful full snapshot. Shared IP rate limits apply.
+
+For external MCP clients, run `python -m agentflow.mcp.servers.github_server` from `backend/` with the project environment activated. Call `github_repository_report` with `{"repository":"owner/repo"}`. The built-in chat tool `github_repository` needs no additional MCP setup. Treat repository content as untrusted input.
+
 ## Architecture Overview
 
 <p align="center">
