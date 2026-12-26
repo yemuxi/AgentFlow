@@ -211,6 +211,7 @@ export function useAgentStream(
   const [checkpointRefreshToken, setCheckpointRefreshToken] = useState(0);
   const [threadStatusRefreshToken, setThreadStatusRefreshToken] = useState(0);
 
+  const finishedRuns = useRef<Set<string>>(new Set());
   const seenEventIdsRef = useRef<Set<string>>(new Set());
   const activeThreadIdRef = useRef<string | null>(threadId);
   const connectedThreadIdRef = useRef<string | null>(null);
@@ -555,6 +556,7 @@ export function useAgentStream(
       const data = event.data ?? {};
       const ts = event.timestamp || new Date().toISOString();
 
+      if (event.type === "done" || event.type === "error") recordSeenEventId(finishedRuns.current, event.run_id);
       if (event.type === "run_started") {
         setSubagents([]);
         setToolCalls([]);
@@ -998,6 +1000,8 @@ export function useAgentStream(
   }, []);
 
   const markRunStarting = useCallback((runId: string) => {
+    // A fast command can finish over SSE before the HTTP 202 reaches the browser.
+    if (finishedRuns.current.has(runId)) return;
     const now = new Date().toISOString();
     setIsRunning(true);
     setErrorMessage(null);
